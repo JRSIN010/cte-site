@@ -39,6 +39,14 @@
     var pages = document.querySelectorAll('.pv');
     var show = function () {
       var name = (location.hash || '#home').slice(1);
+      // A jump link inside a page (like a chapter on a book links page): stay on that page and scroll to it.
+      var spot = document.getElementById(name);
+      if (spot && !spot.classList.contains('pv') && spot.closest('.pv')) {
+        var holder = spot.closest('.pv');
+        pages.forEach(function (p) { p.hidden = p !== holder; });
+        spot.scrollIntoView();
+        return;
+      }
       var target = document.getElementById('pv-' + name) || document.getElementById('pv-home');
       pages.forEach(function (p) { p.hidden = p !== target; });
       document.querySelectorAll('.nav a').forEach(function (a) {

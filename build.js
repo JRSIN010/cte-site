@@ -17,6 +17,9 @@ const exists = p => fs.existsSync(path.join(ROOT, p));
 const PATHS = { home: '/', videos: '/videos/', books: '/books/', blog: '/blog/', about: '/about/', contact: '/contact/', free: '/free/', thanks: '/thanks/',
   privacy: '/privacy/', terms: '/terms/', disclaimer: '/disclaimer/', 'affiliate-disclosure': '/affiliate-disclosure/', cookies: '/cookies/', refunds: '/refunds/' };
 books.forEach(b => PATHS['book-' + b.slug] = '/books/' + b.slug + '/');
+// Book links pages (notes and sources from each book): one file per book in content/book-links/
+const bookLinks = fs.existsSync(C('book-links')) ? fs.readdirSync(C('book-links')).filter(f => f.endsWith('.json')).map(f => JSON.parse(read(C('book-links/' + f)))) : [];
+bookLinks.forEach(l => PATHS['links-' + l.pageSlug] = '/' + l.pageSlug + '/');
 
 function frontMatter(file) {
   const raw = read(file), m = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/), meta = {};
@@ -186,9 +189,26 @@ ${yt ? `<div class="band-foot"><a class="btn" href="${esc(yt)}" rel="noopener">$
 <div class="info"><p class="label">${esc(b.caseLabel)}</p><h1>${esc(b.title)}</h1>${b.subtitle ? `<p class="subt">${esc(b.subtitle)}</p>` : ''}
 <p class="status">${esc(b.status)} · ${esc(pg.bookPage.by)} ${esc(b.author)}</p><p class="lede">${esc(b.blurb)}</p>
 <div class="buy">${buyButtons(b, ctx)}</div>${b.formats ? `<p class="fine">${esc(pg.bookPage.formats)} ${esc(b.formats)}</p>` : ''}
-<h2>${esc(pg.bookPage.insideHeading)}</h2><ul>${b.inside.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+<h2>${esc(pg.bookPage.insideHeading)}</h2><ul>${b.inside.map(i => `<li>${esc(i)}</li>`).join('')}</ul>${bookLinks.filter(l => l.book === b.slug).map(l => `<p><a class="btn small paper" href="${ctx.url('links-' + l.pageSlug)}">${esc(pg.bookLinksPage.bookPageButton)}</a></p>`).join('')}
 <p><a href="${ctx.url('books')}">&larr; ${esc(pg.bookPage.backLink)}</a></p></div></div></section>
 ${vids.length ? `<section class="band cork"><div class="wrap"><div class="band-head"><p class="label">${esc(pg.bookPage.videosLabel)}</p><h2 class="h-sec">${hl(pg.bookPage.videosHeadline)}</h2></div><div class="grid">${vids.map(v => vcard({ ...v, book: null }, ctx)).join('')}</div></div></section>` : ''}${magnetBand(ctx)}`, { ogType: 'book' });
+  });
+
+  bookLinks.forEach(l => {
+    const b = books.find(x => x.slug === l.book), bp = pg.bookLinksPage, id = i => 'src-' + l.pageSlug + '-' + i;
+    const count = l.sections.reduce((n, s) => n + s.links.length, 0);
+    add('links-' + l.pageSlug, l.title, `${l.heading} for ${b ? b.title : l.title}: ${count} sources, grouped by chapter, each one a live link.`,
+      pageHead(bp.label, esc(l.title), b ? bp.intro.replace('{book}', b.title) : '') + `
+<section class="band"><div class="wrap"><article class="sheet srcpage">
+${b ? `<div class="srcbook">${cover(b, ctx, true)}<div><p class="meta">${esc(bp.fromTheBook)}</p><p class="srcbook-t"><a href="${ctx.url('book-' + b.slug)}">${esc(b.title)}</a></p>${b.subtitle ? `<p><em>${esc(b.subtitle)}</em></p>` : ''}<p class="meta">${esc(pg.bookPage.by)} ${esc(b.author)}</p></div></div>` : ''}
+<h2 id="${id('top')}">${esc(l.heading)}</h2>
+<p>${esc(l.intro)}</p>
+<nav class="srcnav" aria-label="${esc(bp.jumpHeading)}"><p class="meta">${esc(bp.jumpHeading)}</p><ol>${l.sections.map((s, i) => `<li><a href="#${id(i + 1)}">${esc(s.heading)}</a></li>`).join('')}</ol></nav>
+${l.sections.map((s, i) => `<section class="srcsec" aria-labelledby="${id(i + 1)}"><h3 id="${id(i + 1)}">${esc(s.heading)}</h3>
+<ul class="srclist">${s.links.map(k => `<li><a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.text)}</a></li>`).join('\n')}</ul>
+<p class="srctop"><a href="#${id('top')}">&uarr; ${esc(bp.backToTop)}</a></p></section>`).join('\n')}
+${b ? `<p><a href="${ctx.url('book-' + b.slug)}">&larr; ${esc(bp.backLink)}</a></p>` : ''}
+</article></div></section>${magnetBand(ctx)}`);
   });
 
   add('blog', 'Blog', 'Case notes: short posts on famous mysteries, real documents and how to check a claim.', pageHead(pg.blogPage.label, esc(pg.blogPage.title), pg.blogPage.intro) + `

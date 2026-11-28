@@ -31,6 +31,16 @@
     "videosHeadline": "Videos from *this book*"
   },
 
+  "bookLinksPage": {
+    "label": "THE BOOK · NOTES & SOURCES",
+    "intro": "Every note, source and link from {book}, grouped by chapter.",
+    "fromTheBook": "From the book",
+    "jumpHeading": "Jump to a chapter",
+    "backToTop": "Back to the chapter list",
+    "backLink": "Back to the book",
+    "bookPageButton": "See all notes and sources"
+  },
+
   "blogPage": {
     "label": "CASE NOTES",
     "title": "The Blog",

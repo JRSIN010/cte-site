@@ -237,6 +237,32 @@ a.thumb:hover .play,button.thumb:hover .play{background:var(--red);border-color:
 .cform .hp{position:absolute;left:-9999px}
 .cform .btn{align-self:flex-start}
 
+/* ---------- book links (notes and sources) ---------- */
+.srcpage{max-width:52rem}
+.srcbook{display:flex;gap:1.3rem;align-items:center;padding-bottom:1.4rem;border-bottom:2px dashed #8f846c}
+.srcbook .cover{width:6.5rem;flex:none;box-shadow:0 10px 20px rgba(0,0,0,.4)}
+.srcbook>div>*+*{margin-top:.3rem}
+.srcbook .meta{margin:0}
+.srcbook-t{font-family:var(--display);text-transform:uppercase;font-size:1.5rem;line-height:1.05;letter-spacing:.02em}
+.srcbook-t a{color:var(--type-ink);text-decoration:none}
+.srcbook-t a:hover{color:#8c1a15}
+.srcnav{border:3px solid var(--type-ink);padding:1rem 1.3rem;background:#e4d7b8}
+.srcnav .meta{margin:0 0 .5rem;color:var(--red)}
+.srcnav ol{margin:0;padding-left:1.6rem;columns:2 16rem;column-gap:2rem;font-family:var(--ui);font-weight:500;font-size:1rem;line-height:1.35}
+.srcnav li{break-inside:avoid;margin-bottom:.35rem}
+.srcnav li+li{margin-top:0}
+.srcnav a{text-decoration:none}
+.srcnav a:hover{text-decoration:underline}
+.srcsec{scroll-margin-top:1rem}
+.srcsec h3{font-family:var(--ui);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:1.25rem;line-height:1.25;margin-top:2.2rem;padding:.35rem .7rem .25rem;background:var(--type-ink);color:var(--paper);scroll-margin-top:1rem}
+.srclist{list-style:none;padding-left:0 !important;margin-top:.8rem}
+.srclist li{position:relative;padding:.5rem 0 .5rem 1.4rem;border-bottom:1px dotted #a89a7c;font-size:1.02rem;line-height:1.5;overflow-wrap:anywhere}
+.srclist li+li{margin-top:0}
+.srclist li::before{content:"";position:absolute;left:.15rem;top:1.05rem;width:.55rem;height:.55rem;background:var(--red)}
+.srctop{font-family:var(--type);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;text-align:right}
+.srctop a{text-decoration:none}
+@media print{.srcnav,.srctop{display:none}.srclist a::after{content:" (" attr(href) ")";font-size:.8em;word-break:break-all}}
+
 /* ---------- footer ---------- */
 .foot{background:var(--ink);border-top:4px solid var(--red);padding:3rem 0 2rem;font-size:.98rem}
 .foot .cols{display:grid;gap:2rem;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr))}
