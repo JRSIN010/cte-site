@@ -1,0 +1,11 @@
+# Old links that now point somewhere else. One per line: old-path  new-path  301
+# The Notes & Sources page was removed on Nov 30, 2026. Its sources are now part of the Two Words reader bonus.
+/conspiracy-theory-book-links/  /bonus/two-words/  301
+/conspiracy-theory-book-links  /bonus/two-words/  301
+# Removed books and posts (these used to be "This page has moved" files in dist/)
+/books/no-grave-no-answers/  /books/  301
+/books/no-grave-no-answers  /books/  301
+/books/disclosure-extraterrestrials-and-the-bible/  /books/  301
+/books/disclosure-extraterrestrials-and-the-bible  /books/  301
+/blog/jimmy-hoffa-what-we-know-for-sure/  /blog/  301
+/blog/jimmy-hoffa-what-we-know-for-sure  /blog/  301

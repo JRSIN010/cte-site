@@ -1,0 +1,50 @@
+{
+  "_how_to_edit": "Words for the reader bonus pages (yoursite.com/bonus/<slug>/ and /bonus/<slug>/thanks/). Change only the words between the quote marks. Put *stars* around words in a title to make them red. To add a bonus for a new book, copy one whole { ... } block, change the slug, book, kitFormId, pictures and words. These pages are hidden from Google on purpose, so only readers find them.",
+
+  "bonuses": [
+    {
+      "slug": "two-words",
+      "book": "conspiracy-theory-two-words-that-changed-the-world",
+      "kitFormId": "10266486",
+
+      "label": "FREE READER BONUS",
+      "title": "Your *free* bonus pack",
+      "intro": "Thank you for reading Conspiracy Theory: Two Words That Changed the World. Here are two free extras, just for readers.",
+
+      "items": [
+        {
+          "image": "bonus-two-words-case-files.jpg",
+          "kicker": "BONUS 1 · 15 PAGES",
+          "title": "Case Files: Proven, Debated or Busted?",
+          "desc": "Three more true stories put to the test: Big Tobacco, Operation Mockingbird and the \"Paul Is Dead\" rumor."
+        },
+        {
+          "image": "bonus-two-words-notes-and-sources.jpg",
+          "kicker": "BONUS 2 · 12 PAGES",
+          "title": "Notes & Sources",
+          "desc": "Every link from the book in one place, grouped by chapter. Click any source and read it for yourself."
+        }
+      ],
+
+      "formLabel": "GET BOTH",
+      "formTitle": "Where should I send them?",
+      "formText": "Type your email. I will send you a button that opens both bonuses as one PDF.",
+      "button": "Send me my bonus",
+      "smallPrint": "You will also get my emails about new books and new videos. You can unsubscribe any time. No spam.",
+
+      "thanks": {
+        "label": "ALMOST THERE",
+        "title": "Check your *email*",
+        "intro": "Your bonus pack is on its way.",
+        "stepsHeading": "Three quick steps",
+        "steps": [
+          "Open the email from JR Korvus. The subject is \"Your free bonus for Conspiracy Theory: Two Words That Changed the World\".",
+          "Click the red \"Send me my bonus\" button.",
+          "Your Reader Bonus Pack opens. Save it so you can read it any time."
+        ],
+        "spamTip": "No email after 5 minutes? Look in your spam or Promotions folder, or search your inbox for \"Your free bonus\".",
+        "nextHeading": "While you wait"
+      }
+    }
+  ]
+}

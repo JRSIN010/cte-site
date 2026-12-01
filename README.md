@@ -3,6 +3,10 @@
 Start with **GO-LIVE-GUIDE.html** (open it in your browser).
 
 - `content/` your words and settings (the only folder you need to edit). Home page words, menu and button labels are in `content/home.json` and `content/other-pages.json`
+- `content/bonuses.json` the reader bonus pages (/bonus/<book>/), one per book, each tied to its own Kit form
+- `content/toolkit.json` the Researcher's Toolkit page (/researchers-toolkit/, in the menu), tied to its Kit form
+- `content/_redirects` old links that now point to new pages (Cloudflare reads this)
+- `content/_archive/` kept files the site no longer builds pages from
 - `images/` book covers and the share image
 - `downloads/` the free PDFs
 - `lead-magnets/` the editable source of the free PDFs
