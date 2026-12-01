@@ -202,6 +202,12 @@ a.thumb:hover .play,button.thumb:hover .play{background:var(--red);border-color:
 .mgrid{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
 .mcard{position:relative;background:var(--paper);color:var(--type-ink);padding:2.2rem 1.4rem 1.4rem;box-shadow:0 14px 28px rgba(40,20,5,.5);display:flex;flex-direction:column;gap:.6rem}
 .mcard h3{font-family:var(--display);text-transform:uppercase;font-size:1.7rem;line-height:1.05}
+.page-head h1 em{font-style:normal;color:var(--red-hi)}
+.mgrid.bonus>.mcard:last-child{align-self:start}
+@media (max-width:40rem){.mgrid.bonus>.mcard:last-child{order:-1}}
+.mcard .bcover{display:block;width:100%;height:auto;margin:-.6rem 0 .4rem;box-shadow:0 8px 18px rgba(40,20,5,.45)}
+.sheet>h2:first-child{margin-top:0}
+.sheet .tip{border-left:5px solid var(--red);padding:.4rem 0 .4rem 1rem;font-family:var(--type);font-size:1rem}
 .mcard .k{font-family:var(--type);font-size:.8rem;letter-spacing:.16em;color:var(--red)}
 
 /* ---------- page heads, paper sheets, blog ---------- */
@@ -281,6 +287,9 @@ a.thumb:hover .play,button.thumb:hover .play{background:var(--red);border-color:
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.pcard{transition:none}}
 @media print{.top,.foot,.pvbar{display:none}body{background:#fff}.sheet{box-shadow:none}}
+.mcard .checklist{margin:.2rem 0 0;padding-left:1.6rem;font-size:1rem;line-height:1.45}
+.mcard .checklist li+li{margin-top:.35rem}
+.mcard .checklist li::marker{font-family:var(--type);color:var(--red)}
 .tablewrap{overflow-x:auto}.sheet table{border-collapse:collapse;width:100%;font-size:1rem}.sheet th,.sheet td{border:1px solid #8f846c;padding:.45rem .6rem;text-align:left;vertical-align:top}.sheet th{font-family:var(--ui);text-transform:uppercase;letter-spacing:.06em;font-size:.85rem;background:#ddd0b0}.sheet code{font-family:"Courier New",monospace;background:#ddd0b0;padding:0 .25em}</style></head><body><header class="page-head"><div class="wrap"><p class="label">CONSPIRACY THEORIES EXPLAINED</p><h1>Go-Live Guide</h1></div></header><section class="band"><div class="wrap"><article class="sheet"><h2>The short version</h2>
 <p>Your site is built. To put it on ConspiracyTheoriesExplained.com you do five things:</p>
 <ol><li>Fill in your details (one small file).</li><li>Put the site on a free host. My pick is Cloudflare Pages.</li><li>Point your domain at it.</li><li>Connect three free tools: email list, contact form and book store.</li><li>Paste in your YouTube video IDs.</li></ol>

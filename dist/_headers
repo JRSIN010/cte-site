@@ -1,0 +1,4 @@
+# Page settings for Cloudflare Pages.
+# Keep the toolkit PDF out of Google, so people get it through the sign-up form.
+/downloads/researchers-toolkit.pdf
+  X-Robots-Tag: noindex

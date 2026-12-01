@@ -1,0 +1,58 @@
+{
+  "_how_to_edit": "Words for the Researcher's Toolkit page (yoursite.com/researchers-toolkit/) and its thanks page. Change only the words between the quote marks. Put *stars* around words in a title to make them red. The menu word is in content/home.json under menu > toolkit.",
+
+  "slug": "researchers-toolkit",
+  "kitFormId": "10266658",
+  "pageTitle": "The Researcher's Toolkit: 10 Free Checklists to Test Any Theory",
+  "metaDescription": "Free download: 10 simple checklists to test any theory, story or viral claim. Find the evidence, weigh both sides and decide for yourself.",
+  "footerLink": "Researcher's Toolkit",
+
+  "label": "FREE DOWNLOAD",
+  "title": "The Researcher's *Toolkit*",
+  "intro": "10 simple checklists to test any theory. Find the evidence. Weigh both sides. Decide for yourself.",
+
+  "items": [
+    {
+      "image": "toolkit-cover.jpg",
+      "kicker": "FREE PDF · 15 PAGES",
+      "title": "Test any claim in minutes",
+      "desc": "Use it on a video someone sent you, a post that went viral, a famous mystery or a book. That includes ours. Print it or keep it on your phone."
+    },
+    {
+      "kicker": "WHAT'S INSIDE",
+      "title": "10 checklists",
+      "list": [
+        "The \"Is It Proof?\" Checklist",
+        "Spot the Label",
+        "Red Flags of a Weak Theory",
+        "Signs a Story Needs a Second Look",
+        "The Both Sides Checklist",
+        "Proven and Unproven Cases",
+        "Find the Original Document",
+        "File Your Own FOIA Request",
+        "Fact-Check a Viral Video in 5 Minutes",
+        "Talk About It Without a Fight"
+      ]
+    }
+  ],
+
+  "formLabel": "GET IT FREE",
+  "formTitle": "Where should I send it?",
+  "formText": "Type your email. I will send you a button that opens the toolkit.",
+  "button": "Send me the toolkit",
+  "smallPrint": "You will also get my emails about new books and new videos. You can unsubscribe any time. No spam.",
+
+  "thanks": {
+    "label": "ALMOST THERE",
+    "title": "Check your *email*",
+    "intro": "Your Researcher's Toolkit is on its way.",
+    "stepsHeading": "Three quick steps",
+    "steps": [
+      "Open the email from JR Korvus. The subject is \"Your free Researcher's Toolkit\".",
+      "Click the red \"Send me the toolkit\" button.",
+      "Your toolkit opens. Save it, or print the checklists you like best."
+    ],
+    "spamTip": "No email after 5 minutes? Look in your spam or Promotions folder, or search your inbox for \"Researcher's Toolkit\".",
+    "nextHeading": "Put it to work"
+  }
+}

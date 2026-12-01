@@ -20,6 +20,13 @@ books.forEach(b => PATHS['book-' + b.slug] = '/books/' + b.slug + '/');
 // Book links pages (notes and sources from each book): one file per book in content/book-links/
 const bookLinks = fs.existsSync(C('book-links')) ? fs.readdirSync(C('book-links')).filter(f => f.endsWith('.json')).map(f => JSON.parse(read(C('book-links/' + f)))) : [];
 bookLinks.forEach(l => PATHS['links-' + l.pageSlug] = '/' + l.pageSlug + '/');
+// Reader bonus pages (one per book, linked from the book's Thank You page): content/bonuses.json
+// Researcher's Toolkit page (in the menu): content/toolkit.json. Both use the same opt-in page design.
+const bonuses = fs.existsSync(C('bonuses.json')) ? json('bonuses.json').bonuses || [] : [];
+const toolkit = fs.existsSync(C('toolkit.json')) ? json('toolkit.json') : null;
+const optins = [...bonuses.map(x => ({ ...x, key: 'bonus-' + x.slug, path: '/bonus/' + x.slug + '/', hidden: true })),
+  ...(toolkit ? [{ ...toolkit, key: 'toolkit', path: '/' + toolkit.slug + '/', hidden: false }] : [])];
+optins.forEach(x => { PATHS[x.key] = x.path; PATHS[x.key + '-thanks'] = x.path + 'thanks/'; });
 
 function frontMatter(file) {
   const raw = read(file), m = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/), meta = {};
@@ -246,12 +253,35 @@ ${soc.length ? `<ul>${soc.map(([k, u]) => `<li><a href="${esc(u)}" rel="noopener
 <section class="band"><div class="wrap"><div class="sheet"><p>${esc(pg.thanksPage.text)}</p>
 <ul>${magnets.map(m => `<li>${ctx.preview ? `<strong>${esc(m.title)}</strong> (the download link works on the live site)` : `<a href="${ctx.asset('downloads/' + m.file)}">${esc(m.title)} (PDF)</a>`}</li>`).join('')}</ul>
 <h2>${esc(pg.thanksPage.nextHeading)}</h2><ul><li><a href="${ctx.url('videos')}">${esc(pg.thanksPage.watchLink)}</a></li><li><a href="${ctx.url('books')}">${esc(pg.thanksPage.booksLink)}</a></li>${yt ? `<li><a href="${esc(yt)}" rel="noopener">${esc(home.videos.subscribeButton)}</a></li>` : ''}</ul></div></div></section>`, { noindex: true });
+
+  // Opt-in pages (reader bonuses + the Researcher's Toolkit): the form posts straight to that page's Kit form.
+  // Kit then sends the email with the download and moves the reader to the thanks page (set in Kit's form settings).
+  optins.forEach(x => {
+    const b = books.find(k => k.slug === x.book), t = x.thanks, fid = 'optin-email-' + x.key, opt = x.hidden ? { noindex: true } : {};
+    const card = i => `<article class="mcard"><span class="pin c"></span>${i.image && exists('images/' + i.image) ? `<img class="bcover" src="${ctx.asset('images/' + i.image)}" alt="Cover of ${esc(i.title)}" loading="lazy">` : ''}${i.kicker ? `<span class="k">${esc(i.kicker)}</span>` : ''}<h3>${esc(i.title)}</h3>${i.desc ? `<p>${esc(i.desc)}</p>` : ''}${i.list ? `<ol class="checklist">${i.list.map(l => `<li>${esc(l)}</li>`).join('')}</ol>` : ''}</article>`;
+    add(x.key, x.pageTitle || `Reader Bonus${b ? ': ' + b.title : ''}`, x.metaDescription || x.intro, pageHead(x.label, hl(x.title), x.intro) + `
+<section class="band cork"><div class="wrap"><div class="mgrid bonus">${x.items.map(card).join('')}
+<div class="mcard"><span class="pin c"></span><span class="k">${esc(x.formLabel)}</span><h3>${esc(x.formTitle)}</h3><p>${esc(x.formText)}</p>
+<form class="signup" data-form="optin" method="post"${x.kitFormId ? ` action="https://app.kit.com/forms/${esc(x.kitFormId)}/subscriptions"` : ''}>
+<label class="sr" for="${fid}">Your email</label>
+<input type="email" id="${fid}" name="email_address" placeholder="you@email.com" autocomplete="email" required>
+<button class="btn" type="submit">${esc(x.button)}</button>
+<p class="form-msg" role="status" hidden></p>
+</form>
+<p class="fine">${esc(x.smallPrint)} <a href="${ctx.url('privacy')}">Privacy Policy</a>.</p></div></div></div></section>`, opt);
+
+    add(x.key + '-thanks', 'Check Your Email', t.intro, pageHead(t.label, hl(t.title), t.intro) + `
+<section class="band"><div class="wrap"><div class="sheet">
+<h2>${esc(t.stepsHeading)}</h2><ol>${t.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+<p class="tip">${esc(t.spamTip)}</p>
+<h2>${esc(t.nextHeading)}</h2><ul><li><a href="${ctx.url('books')}">${esc(pg.thanksPage.booksLink)}</a></li><li><a href="${ctx.url('videos')}">${esc(pg.thanksPage.watchLink)}</a></li>${yt ? `<li><a href="${esc(yt)}" rel="noopener">${esc(home.videos.subscribeButton)}</a></li>` : ''}</ul></div></div></section>`, { noindex: true });
+  });
   return P;
 }
 
 // ---------- page shell ----------
 function shell(ctx, inner, current) {
-  const nav = ['videos', 'books', 'blog', 'about'].map(k => [k, esc(home.menu[k])]);
+  const nav = ['videos', 'books', 'blog', ...(toolkit && home.menu.toolkit ? ['toolkit'] : []), 'about'].map(k => [k, esc(home.menu[k])]);
   const soc = Object.entries(site.social).filter(([, u]) => u), names = { youtube: 'YouTube', x: 'X', tiktok: 'TikTok', instagram: 'Instagram' };
   return `<a class="skip" href="#main">Skip to content</a>${DEFS}
 <header class="top"><div class="wrap"><a class="brand" href="${ctx.url('home')}" aria-label="${esc(site.name)} home">${SEAL}<b>Conspiracy Theories<br><span>Explained</span></b></a>
@@ -259,7 +289,7 @@ function shell(ctx, inner, current) {
 <main id="main">${inner}</main>
 <footer class="foot"><div class="wrap"><div class="cols">
 <div><a class="brand oneline" href="${ctx.url('home')}">${SEAL}<b>Conspiracy Theories <span>Explained</span></b></a><p class="tagline">${TAG}</p><p>${esc(home.footer.line)}</p></div>
-<div><h2>Explore</h2><ul>${[['videos', 'Videos'], ['books', 'Books'], ['blog', 'Blog'], ['free', 'Free downloads'], ['about', 'About'], ['contact', 'Contact']].map(([s, t]) => `<li><a href="${ctx.url(s)}">${t}</a></li>`).join('')}</ul></div>
+<div><h2>Explore</h2><ul>${[['videos', 'Videos'], ['books', 'Books'], ['blog', 'Blog'], ...(toolkit ? [['toolkit', toolkit.footerLink || "Researcher's Toolkit"]] : []), ['free', 'Free downloads'], ['about', 'About'], ['contact', 'Contact']].map(([s, t]) => `<li><a href="${ctx.url(s)}">${t}</a></li>`).join('')}</ul></div>
 <div><h2>Legal</h2><ul>${[['privacy', 'Privacy Policy'], ['terms', 'Terms of Use'], ['disclaimer', 'Disclaimer'], ['affiliate-disclosure', 'Affiliate Disclosure'], ['cookies', 'Cookie Policy'], ['refunds', 'Refund Policy']].map(([s, t]) => `<li><a href="${ctx.url(s)}">${t}</a></li>`).join('')}</ul></div>
 <div><h2>Follow</h2><ul>${soc.map(([k, u]) => `<li><a href="${esc(u)}" rel="noopener">${names[k] || k}</a></li>`).join('')}</ul></div>
 </div><p class="legal"><span>&copy; ${new Date().getFullYear()} ${esc(site.company)}. All rights reserved.</span><span>${esc(home.footer.note)}</span></p></div></footer>`;
@@ -297,6 +327,7 @@ write(path.join(DIST, 'assets/favicon.svg'), SEAL.replace('<svg ', '<svg xmlns="
 copyDir(path.join(ROOT, 'assets/fonts'), path.join(DIST, 'assets/fonts'));
 copyDir(path.join(ROOT, 'images'), path.join(DIST, 'images'), f => !/\.(md|txt)$/.test(f));
 copyDir(path.join(ROOT, 'downloads'), path.join(DIST, 'downloads'), f => f.endsWith('.pdf'));
+['_redirects', '_headers'].forEach(f => { if (exists('content/' + f)) fs.copyFileSync(C(f), path.join(DIST, f)); }); // Cloudflare Pages: old links and page settings
 write(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.domain}/sitemap.xml\n`);
 write(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` + sitePages.filter(p => !p.noindex).map(p => `<url><loc>${site.domain}${PATHS[p.slug]}</loc>${p.date ? `<lastmod>${p.date}</lastmod>` : ''}</url>`).join('\n') + `\n</urlset>\n`);
 write(path.join(DIST, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(site.name)} Blog</title><link>${site.domain}/blog/</link><description>${esc(site.description)}</description>\n` + posts.map(p => `<item><title>${esc(p.title)}</title><link>${site.domain}${PATHS['post-' + p.slug]}</link><guid>${site.domain}${PATHS['post-' + p.slug]}</guid><pubDate>${new Date(p.date + 'T12:00:00Z').toUTCString()}</pubDate><description>${esc(p.description)}</description></item>`).join('\n') + `\n</channel></rss>\n`);
@@ -319,7 +350,7 @@ write(path.join(PV, 'index.html'), `<!DOCTYPE html>
 ${shell(pvCtx, pvPages.map(p => `<div class="pv" id="pv-${p.slug}"${p.slug === 'home' ? '' : ' hidden'}>${p.body}</div>`).join('\n'), null)}
 <script>${js}</script></body></html>`);
 copyDir(path.join(ROOT, 'assets/fonts'), path.join(PV, 'fonts'));
-copyDir(path.join(ROOT, 'images'), path.join(PV, 'images'), f => /^cover-.*\.(jpg|jpeg|png|webp)$/i.test(f));
+copyDir(path.join(ROOT, 'images'), path.join(PV, 'images'), f => /^(cover|bonus)-.*\.(jpg|jpeg|png|webp)$/i.test(f));
 if (guideMd) write(path.join(ROOT, 'GO-LIVE-GUIDE.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Go-Live Guide</title><style>${css.replace(/__FONTS__/g, 'assets/fonts')}${tableCss}</style></head><body>${pageHead('CONSPIRACY THEORIES EXPLAINED', 'Go-Live Guide')}<section class="band"><div class="wrap"><article class="sheet">${guideHtml}</article></div></section></body></html>`);
 
 console.log(`Built ${sitePages.length + 1} pages into dist/  |  preview/index.html  |  ${posts.length} posts, ${books.length} books, ${videos.length} videos`);
