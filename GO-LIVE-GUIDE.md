@@ -135,7 +135,9 @@ The video now plays on your site and shows your real thumbnail. A video with no 
 
 ## Step 7. Write blog posts
 
-Each post is one text file in `content/posts`. Copy an old one, change the title, date and words, and save it. Or just ask Claude.
+Each post is one text file in `content/posts`. Copy an old one, change the title, the `order` number and the words, and save it. Or just ask Claude.
+
+The blog cards show in `order` number: 1 first, then 2, 3 and so on. Cards do not show dates, so new posts do not need one.
 
 I wrote three starter posts so the blog is not empty. Please read them and change anything you like before you go live.
 

@@ -39,7 +39,7 @@ const posts = fs.readdirSync(C('posts')).filter(f => f.endsWith('.md') && !/^dra
   const { meta, body } = frontMatter(C('posts/' + f)), slug = f.replace(/\.md$/, '');
   PATHS['post-' + slug] = '/blog/' + slug + '/';
   return { slug, ...meta, body };
-}).sort((a, b) => (a.date < b.date ? 1 : -1));
+}).sort((a, b) => (Number(a.order) || 9999) - (Number(b.order) || 9999) || String(b.date || '').localeCompare(String(a.date || ''))); // cards follow each post's "order" number (1 comes first); posts with no number go last
 const fmtDate = d => { const [y, m, day] = d.split('-').map(Number); return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1] + ' ' + day + ', ' + y; };
 
 // ---------- tiny markdown ----------
@@ -126,7 +126,7 @@ function buyButtons(b, ctx) {
   return out.join('\n');
 }
 const pageHead = (label, h1, sub) => `<header class="page-head"><div class="wrap"><p class="label">${esc(label)}</p><h1>${h1}</h1>${sub ? `<p>${esc(sub)}</p>` : ''}</div></header>`;
-const pcard = (p, ctx) => `<a class="pcard" href="${ctx.url('post-' + p.slug)}"><span class="pin c"></span><span class="k">${esc(p.tag)}</span><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p><span class="d">${fmtDate(p.date).toUpperCase()}</span></a>`;
+const pcard = (p, ctx) => `<a class="pcard" href="${ctx.url('post-' + p.slug)}"><span class="pin c"></span><span class="k">${esc(p.tag)}</span><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></a>`;
 const magnetBand = ctx => `<section class="band"><div class="wrap magnet">
 <div class="doc" aria-hidden="true"><span class="pin c"></span><p class="label">${esc(home.freeDownload.cardLabel)}</p><h3>${esc(home.freeDownload.cardTitle)}</h3>
 <ol>${home.freeDownload.cardItems.map(i => `<li>${esc(i)}</li>`).join('')}</ol><p>${esc(home.freeDownload.cardMore)}</p><span class="stamp">${esc(home.freeDownload.cardStamp)}</span></div>
@@ -224,7 +224,7 @@ ${b ? `<p><a href="${ctx.url('book-' + b.slug)}">&larr; ${esc(bp.backLink)}</a><
 <section class="band"><div class="wrap"><div class="posts">${posts.map(p => pcard(p, ctx)).join('')}</div></div></section>${magnetBand(ctx)}`);
 
   posts.forEach(p => add('post-' + p.slug, p.title, p.description, pageHead(p.tag, esc(p.title)) + `
-<section class="band"><div class="wrap"><article class="sheet"><p class="meta">${fmtDate(p.date)} · ${esc(pg.blogPost.by)} ${esc(site.author)}</p>
+<section class="band"><div class="wrap"><article class="sheet"><p class="meta">${esc(pg.blogPost.by)} ${esc(site.author)}</p>
 ${md(p.body, ctx)}
 <div class="endcta"><strong>${esc(pg.blogPost.endBoxTitle)}</strong><span>${esc(pg.blogPost.endBoxText)}</span><a class="btn" href="${ctx.url(FREE)}">${esc(pg.blogPost.endBoxButton)}</a></div>
 <p><a href="${ctx.url('blog')}">&larr; ${esc(pg.blogPost.backLink)}</a></p></article></div></section>`, { ogType: 'article', date: p.date }));
@@ -323,7 +323,7 @@ copyDir(path.join(ROOT, 'downloads'), path.join(DIST, 'downloads'), f => f.endsW
 ['_redirects', '_headers'].forEach(f => { if (exists('content/' + f)) fs.copyFileSync(C(f), path.join(DIST, f)); }); // Cloudflare Pages: old links and page settings
 write(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.domain}/sitemap.xml\n`);
 write(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` + sitePages.filter(p => !p.noindex).map(p => `<url><loc>${site.domain}${PATHS[p.slug]}</loc>${p.date ? `<lastmod>${p.date}</lastmod>` : ''}</url>`).join('\n') + `\n</urlset>\n`);
-write(path.join(DIST, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(site.name)} Blog</title><link>${site.domain}/blog/</link><description>${esc(site.description)}</description>\n` + posts.map(p => `<item><title>${esc(p.title)}</title><link>${site.domain}${PATHS['post-' + p.slug]}</link><guid>${site.domain}${PATHS['post-' + p.slug]}</guid><pubDate>${new Date(p.date + 'T12:00:00Z').toUTCString()}</pubDate><description>${esc(p.description)}</description></item>`).join('\n') + `\n</channel></rss>\n`);
+write(path.join(DIST, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(site.name)} Blog</title><link>${site.domain}/blog/</link><description>${esc(site.description)}</description>\n` + posts.map(p => `<item><title>${esc(p.title)}</title><link>${site.domain}${PATHS['post-' + p.slug]}</link><guid>${site.domain}${PATHS['post-' + p.slug]}</guid>${p.date ? `<pubDate>${new Date(p.date + 'T12:00:00Z').toUTCString()}</pubDate>` : ''}<description>${esc(p.description)}</description></item>`).join('\n') + `\n</channel></rss>\n`);
 
 // ---------- write the one-file preview + the guide ----------
 const PV = path.join(ROOT, 'preview');

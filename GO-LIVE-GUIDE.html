@@ -234,7 +234,6 @@ a.thumb:hover .play,button.thumb:hover .play{background:var(--red);border-color:
 .pcard:hover{transform:translateY(-3px)}
 .pcard .k{font-family:var(--type);font-size:.78rem;letter-spacing:.14em;color:var(--red);text-transform:uppercase}
 .pcard h3{font-family:var(--display);text-transform:uppercase;font-size:1.6rem;line-height:1.08}
-.pcard .d{font-family:var(--type);font-size:.78rem;letter-spacing:.12em;color:#6a5f4c;margin-top:auto;padding-top:.5rem}
 
 /* ---------- contact ---------- */
 .cform{display:flex;flex-direction:column;gap:1rem}
@@ -338,7 +337,8 @@ a.thumb:hover .play,button.thumb:hover .play{background:var(--red);border-color:
 <ol><li>Open your video on YouTube. Look at the address. The ID is the part after `v=`. Example: in `youtube.com/watch?v=AbC123xyz_0` the ID is `AbC123xyz_0`.</li><li>Paste the ID between the quotes.</li></ol>
 <p>The video now plays on your site and shows your real thumbnail. A video with no ID shows a &quot;Coming soon&quot; card in your cork or gray style. For a Short, add `&quot;short&quot;: true` to that video.</p>
 <h2>Step 7. Write blog posts</h2>
-<p>Each post is one text file in `content/posts`. Copy an old one, change the title, date and words, and save it. Or just ask Claude.</p>
+<p>Each post is one text file in `content/posts`. Copy an old one, change the title, the `order` number and the words, and save it. Or just ask Claude.</p>
+<p>The blog cards show in `order` number: 1 first, then 2, 3 and so on. Cards do not show dates, so new posts do not need one.</p>
 <p>I wrote three starter posts so the blog is not empty. Please read them and change anything you like before you go live.</p>
 <h2>Changing small words</h2>
 <p>The home page headlines, the menu names, the button labels and the footer lines are all in `content/home.json`. Open it, change the words between the quote marks and save.</p>

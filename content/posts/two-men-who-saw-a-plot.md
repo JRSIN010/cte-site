@@ -1,4 +1,5 @@
 ---
+order: 2
 title: Two Men Who Saw a Plot
 date: 2026-11-17
 tag: COVER-UPS · CASE FILE 01
