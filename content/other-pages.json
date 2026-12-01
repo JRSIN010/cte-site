@@ -50,7 +50,7 @@
   "blogPost": {
     "by": "By",
     "endBoxTitle": "Want to check claims like this yourself?",
-    "endBoxText": "Get the free Evidence Checklist. One page, 10 questions.",
+    "endBoxText": "Get the free Researcher's Toolkit. 10 checklists to test any theory.",
     "endBoxButton": "Get it free",
     "backLink": "All case notes"
   },
@@ -68,20 +68,7 @@
     "mistakeNote": "Found a mistake in a video, post or book? Please tell us what it is and where you saw it. We check every one."
   },
 
-  "freePage": {
-    "label": "FREE DOWNLOADS",
-    "title": "Free Case File Tools",
-    "intro": "Enter your email once and get both. You will also hear when a new case file comes out.",
-    "formLabel": "GET BOTH",
-    "formTitle": "Where should I send them?",
-    "formButton": "Send them to me"
-  },
-
   "thanksPage": {
-    "label": "FILE RELEASED",
-    "title": "Thank you. Here are your files.",
-    "text": "Your downloads are ready. Click to open or save them.",
-    "nextHeading": "What next?",
     "watchLink": "Watch the case files",
     "booksLink": "See the books"
   },

@@ -7,7 +7,7 @@
     "blog": "Blog",
     "toolkit": "Toolkit",
     "about": "About",
-    "freeButton": "Free checklist"
+    "freeButton": "Free toolkit"
   },
 
   "hero": {
@@ -16,7 +16,7 @@
     "titleLine2": "Explained",
     "intro": "Just the cases laid out, so you can judge. Unsolved mysteries, fantastic stories and cover-ups, told with real documents.",
     "button1": "Watch the case files",
-    "button2": "Get the free checklist",
+    "button2": "Get the free toolkit",
     "stampBig": "NEW",
     "stampSmall": "Case File"
   },
@@ -47,19 +47,19 @@
   },
 
   "freeDownload": {
-    "label": "FREE · 1 PAGE",
-    "headline": "Check any theory in *10 questions*",
-    "text": "Get the free Evidence Checklist. It is one page. Use it on any claim you hear, from any side. You will also get an email when a new case file comes out.",
-    "button": "Send me the checklist",
+    "label": "FREE · 15 PAGES",
+    "headline": "Test any theory with *10 checklists*",
+    "text": "Get the free Researcher's Toolkit. 10 simple checklists you can use on any claim you hear, from any side. You will also get an email when a new case file comes out.",
+    "button": "Send me the toolkit",
     "smallPrint": "No spam. Unsubscribe any time.",
     "cardLabel": "FREE DOWNLOAD",
-    "cardTitle": "The Evidence Checklist",
+    "cardTitle": "The Researcher's Toolkit",
     "cardItems": [
-      "Who is making the claim?",
-      "Can I see the source myself?",
-      "Is it a fact, a guess or an opinion?",
-      "What would prove it wrong?",
-      "What does the other side say?"
+      "The \"Is It Proof?\" Checklist",
+      "Spot the Label",
+      "Red Flags of a Weak Theory",
+      "The Both Sides Checklist",
+      "Find the Original Document"
     ],
     "cardMore": "... and 5 more.",
     "cardStamp": "FREE"

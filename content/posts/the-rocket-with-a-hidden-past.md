@@ -33,4 +33,4 @@ After the war, U.S. officers went through the files of German scientists. They c
 
 That simple office tool gave its name to one of the biggest secrets of the Cold War.
 
-Read more about the book: [The Paperclip Secret](page:book-the-paperclip-secret). And if you want to read real government files yourself, [get the free Declassified Reading List](page:free).
+Read more about the book: [The Paperclip Secret](page:book-the-paperclip-secret). And if you want to find and read real government files yourself, [get the free Researcher's Toolkit](page:toolkit).

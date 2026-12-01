@@ -99,9 +99,12 @@ The security lock (https) turns on by itself.
 
 ### Email list (Kit)
 
-1. Make a free account at kit.com and create a **Form**.
-2. In the form's settings, set "after someone signs up" to send them to `https://conspiracytheoriesexplained.com/thanks/`. That page hands over both free PDFs, so you do not need any paid automation.
-3. Copy the form's embed code and give it to Claude. Claude will put the right address into `newsletter.action` in `content/site.json`.
+Done. Each free download has its own Kit form and its own sign-up page on the site:
+
+- **The Researcher's Toolkit** (Kit form 10266658): the Toolkit page in the menu, plus the sign-up box near the bottom of most pages. Words are in `content/toolkit.json`.
+- **Reader bonuses** (one Kit form per book, like 10266486 for Two Words): hidden pages at `/bonus/<book>/`. Words are in `content/bonuses.json`.
+
+Kit sends the email with the download, so you do not need any paid automation.
 
 Why Kit: its free plan allows up to 10,000 subscribers. MailerLite's free plan dropped to 250 in June 2026.
 
@@ -162,7 +165,7 @@ The site has six: Privacy, Terms, Disclaimer, Affiliate Disclosure, Cookies and 
 - "Write a blog post from this video script and add it to the site."
 - "My JFK book is live on Amazon. Here is the link. Update the site."
 - "Change the home page headline to ..."
-- "Make a new free download about ... and add it to the Free page."
+- "Make a new free download about ... with its own Kit form and sign-up page."
 
 ## What is in the folder
 

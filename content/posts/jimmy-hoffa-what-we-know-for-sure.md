@@ -30,7 +30,7 @@ For fifty years, people have come forward to say they know the answer. Each time
 - Who gained the most when he was gone?
 - Why has no tip ever led to proof?
 
-Want a way to test every tip and claim yourself? [Get the free Evidence Checklist](page:free). And see the [case file videos](page:videos) for more cases.
+Want a way to test every tip and claim yourself? [Get the free Researcher's Toolkit](page:toolkit). And see the [case file videos](page:videos) for more cases.
 
 ## Sources you can check
 

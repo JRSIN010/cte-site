@@ -8,8 +8,7 @@ Start with **GO-LIVE-GUIDE.html** (open it in your browser).
 - `content/_redirects` old links that now point to new pages (Cloudflare reads this)
 - `content/_archive/` kept files the site no longer builds pages from
 - `images/` book covers and the share image
-- `downloads/` the free PDFs
-- `lead-magnets/` the editable source of the free PDFs
+- `downloads/` the free PDFs (the Researcher's Toolkit)
 - `dist/` the finished website — this is what goes online
 - `preview/` a one-file copy for looking at the site offline
 - `build.js` rebuilds `dist/` from `content/`. Run: `node build.js`

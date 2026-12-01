@@ -8,13 +8,13 @@ const fs = require('fs'), path = require('path');
 const ROOT = __dirname, C = p => path.join(ROOT, 'content', p);
 const read = p => fs.readFileSync(p, 'utf8');
 const json = p => JSON.parse(read(C(p)));
-const site = json('site.json'), books = json('books.json'), videos = json('videos.json'), magnets = json('magnets.json'), home = json('home.json'), pg = json('other-pages.json');
+const site = json('site.json'), books = json('books.json'), videos = json('videos.json'), home = json('home.json'), pg = json('other-pages.json');
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const hl = t => esc(t).replace(/\*([^*]+)\*/g, '<em>$1</em>'); // *stars* make words red
 const exists = p => fs.existsSync(path.join(ROOT, p));
 
 // ---------- pages and where they live ----------
-const PATHS = { home: '/', videos: '/videos/', books: '/books/', blog: '/blog/', about: '/about/', contact: '/contact/', free: '/free/', thanks: '/thanks/',
+const PATHS = { home: '/', videos: '/videos/', books: '/books/', blog: '/blog/', about: '/about/', contact: '/contact/',
   privacy: '/privacy/', terms: '/terms/', disclaimer: '/disclaimer/', 'affiliate-disclosure': '/affiliate-disclosure/', cookies: '/cookies/', refunds: '/refunds/' };
 books.forEach(b => PATHS['book-' + b.slug] = '/books/' + b.slug + '/');
 // Book links pages (notes and sources from each book): one file per book in content/book-links/
@@ -26,6 +26,7 @@ const bonuses = fs.existsSync(C('bonuses.json')) ? json('bonuses.json').bonuses 
 const toolkit = fs.existsSync(C('toolkit.json')) ? json('toolkit.json') : null;
 const optins = [...bonuses.map(x => ({ ...x, key: 'bonus-' + x.slug, path: '/bonus/' + x.slug + '/', hidden: true })),
   ...(toolkit ? [{ ...toolkit, key: 'toolkit', path: '/' + toolkit.slug + '/', hidden: false }] : [])];
+const FREE = toolkit ? 'toolkit' : 'books'; // where "free" buttons and links go
 optins.forEach(x => { PATHS[x.key] = x.path; PATHS[x.key + '-thanks'] = x.path + 'thanks/'; });
 
 function frontMatter(file) {
@@ -83,11 +84,12 @@ const DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="t
 const TAG = esc(site.tagline).replace(/You Decide\.*/, m => '<b>' + m + '</b>');
 let uid = 0;
 
-function signup(ctx, button) {
-  const id = 'email-' + (++uid), a = site.newsletter.action;
+// The site-wide sign-up box sends people to the Researcher's Toolkit Kit form when there is one.
+function signup(ctx, button, kitFormId) {
+  const id = 'email-' + (++uid), a = kitFormId ? `https://app.kit.com/forms/${kitFormId}/subscriptions` : site.newsletter.action;
   return `<form class="signup" data-form="newsletter" method="post"${a ? ` action="${esc(a)}"` : ''}>
 <label class="sr" for="${id}">Your email</label>
-<input type="email" id="${id}" name="${esc(site.newsletter.emailField)}" placeholder="you@email.com" autocomplete="email" required>
+<input type="email" id="${id}" name="${kitFormId ? 'email_address' : esc(site.newsletter.emailField)}" placeholder="you@email.com" autocomplete="email" required>
 <button class="btn" type="submit">${button}</button>
 <p class="form-msg" role="status" hidden></p>
 </form>
@@ -120,7 +122,7 @@ function buyButtons(b, ctx) {
   const out = [];
   if (b.amazonUrl) out.push(`<a class="btn" href="${esc(b.amazonUrl)}" rel="noopener">${esc(home.buyButtons.amazon)}</a>`);
   if (b.directUrl) out.push(`<a class="btn paper" href="${esc(b.directUrl)}" rel="noopener">${esc(home.buyButtons.direct)}</a>`);
-  if (!out.length) out.push(`<a class="btn" href="${ctx.url('free')}">${esc(home.buyButtons.notify)}</a>`);
+  if (!out.length) out.push(`<a class="btn" href="${ctx.url(FREE)}">${esc(home.buyButtons.notify)}</a>`);
   return out.join('\n');
 }
 const pageHead = (label, h1, sub) => `<header class="page-head"><div class="wrap"><p class="label">${esc(label)}</p><h1>${h1}</h1>${sub ? `<p>${esc(sub)}</p>` : ''}</div></header>`;
@@ -130,7 +132,7 @@ const magnetBand = ctx => `<section class="band"><div class="wrap magnet">
 <ol>${home.freeDownload.cardItems.map(i => `<li>${esc(i)}</li>`).join('')}</ol><p>${esc(home.freeDownload.cardMore)}</p><span class="stamp">${esc(home.freeDownload.cardStamp)}</span></div>
 <div class="copy"><p class="label">${esc(home.freeDownload.label)}</p><h2 class="h-sec">${hl(home.freeDownload.headline)}</h2>
 <p class="lede">${esc(home.freeDownload.text)}</p>
-${signup(ctx, esc(home.freeDownload.button))}</div></div></section>`;
+${signup(ctx, esc(home.freeDownload.button), toolkit && toolkit.kitFormId)}</div></div></section>`;
 
 // ---------- page bodies ----------
 function pages(ctx) {
@@ -152,7 +154,7 @@ function pages(ctx) {
 <hr class="rule">
 <p class="tag">${TAG}</p>
 <p class="sub">${esc(home.hero.intro)}</p>
-<div class="cta"><a class="btn" href="${ctx.url('videos')}">${esc(home.hero.button1)}</a><a class="btn paper" href="${ctx.url('free')}">${esc(home.hero.button2)}</a></div>
+<div class="cta"><a class="btn" href="${ctx.url('videos')}">${esc(home.hero.button1)}</a><a class="btn paper" href="${ctx.url(FREE)}">${esc(home.hero.button2)}</a></div>
 </div>
 <div class="newcase" aria-hidden="true"><span>★ ★ ★</span><b>${esc(home.hero.stampBig)}</b><span>${esc(home.hero.stampSmall)}</span></div>
 </div></section>
@@ -224,7 +226,7 @@ ${b ? `<p><a href="${ctx.url('book-' + b.slug)}">&larr; ${esc(bp.backLink)}</a><
   posts.forEach(p => add('post-' + p.slug, p.title, p.description, pageHead(p.tag, esc(p.title)) + `
 <section class="band"><div class="wrap"><article class="sheet"><p class="meta">${fmtDate(p.date)} · ${esc(pg.blogPost.by)} ${esc(site.author)}</p>
 ${md(p.body, ctx)}
-<div class="endcta"><strong>${esc(pg.blogPost.endBoxTitle)}</strong><span>${esc(pg.blogPost.endBoxText)}</span><a class="btn" href="${ctx.url('free')}">${esc(pg.blogPost.endBoxButton)}</a></div>
+<div class="endcta"><strong>${esc(pg.blogPost.endBoxTitle)}</strong><span>${esc(pg.blogPost.endBoxText)}</span><a class="btn" href="${ctx.url(FREE)}">${esc(pg.blogPost.endBoxButton)}</a></div>
 <p><a href="${ctx.url('blog')}">&larr; ${esc(pg.blogPost.backLink)}</a></p></article></div></section>`, { ogType: 'article', date: p.date }));
 
   ['about', 'privacy', 'terms', 'disclaimer', 'affiliate-disclosure', 'cookies', 'refunds'].forEach(slug => {
@@ -244,15 +246,6 @@ ${md(p.body, ctx)}
 <hr><h2>${esc(pg.contactPage.otherWaysHeading)}</h2><p>${esc(pg.contactPage.emailWord)} ${esc(site.contactEmail)}</p>
 ${soc.length ? `<ul>${soc.map(([k, u]) => `<li><a href="${esc(u)}" rel="noopener">${{ youtube: 'YouTube', x: 'X', tiktok: 'TikTok', instagram: 'Instagram' }[k] || k}</a></li>`).join('')}</ul>` : ''}
 <p>${esc(pg.contactPage.mistakeNote)}</p></div></div></section>`);
-
-  add('free', 'Free Downloads', 'Free one-page tools for checking any claim: the Evidence Checklist and the Declassified Reading List.', pageHead(pg.freePage.label, esc(pg.freePage.title), pg.freePage.intro) + `
-<section class="band cork"><div class="wrap"><div class="mgrid">${magnets.map(m => `<article class="mcard"><span class="pin c"></span><span class="k">${esc(m.kicker)}</span><h3>${esc(m.title)}</h3><p>${esc(m.desc)}</p></article>`).join('')}
-<div class="mcard"><span class="pin c"></span><span class="k">${esc(pg.freePage.formLabel)}</span><h3>${esc(pg.freePage.formTitle)}</h3>${signup(ctx, esc(pg.freePage.formButton))}</div></div></div></section>`);
-
-  add('thanks', 'Thank You', 'Your free downloads.', pageHead(pg.thanksPage.label, esc(pg.thanksPage.title)) + `
-<section class="band"><div class="wrap"><div class="sheet"><p>${esc(pg.thanksPage.text)}</p>
-<ul>${magnets.map(m => `<li>${ctx.preview ? `<strong>${esc(m.title)}</strong> (the download link works on the live site)` : `<a href="${ctx.asset('downloads/' + m.file)}">${esc(m.title)} (PDF)</a>`}</li>`).join('')}</ul>
-<h2>${esc(pg.thanksPage.nextHeading)}</h2><ul><li><a href="${ctx.url('videos')}">${esc(pg.thanksPage.watchLink)}</a></li><li><a href="${ctx.url('books')}">${esc(pg.thanksPage.booksLink)}</a></li>${yt ? `<li><a href="${esc(yt)}" rel="noopener">${esc(home.videos.subscribeButton)}</a></li>` : ''}</ul></div></div></section>`, { noindex: true });
 
   // Opt-in pages (reader bonuses + the Researcher's Toolkit): the form posts straight to that page's Kit form.
   // Kit then sends the email with the download and moves the reader to the thanks page (set in Kit's form settings).
@@ -285,11 +278,11 @@ function shell(ctx, inner, current) {
   const soc = Object.entries(site.social).filter(([, u]) => u), names = { youtube: 'YouTube', x: 'X', tiktok: 'TikTok', instagram: 'Instagram' };
   return `<a class="skip" href="#main">Skip to content</a>${DEFS}
 <header class="top"><div class="wrap"><a class="brand" href="${ctx.url('home')}" aria-label="${esc(site.name)} home">${SEAL}<b>Conspiracy Theories<br><span>Explained</span></b></a>
-<nav class="nav" aria-label="Main">${nav.map(([s, t]) => `<a href="${ctx.url(s)}"${current === s ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<a class="btn small" href="${ctx.url('free')}">${esc(home.menu.freeButton)}</a></nav></div></header>
+<nav class="nav" aria-label="Main">${nav.map(([s, t]) => `<a href="${ctx.url(s)}"${current === s ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<a class="btn small" href="${ctx.url(FREE)}">${esc(home.menu.freeButton)}</a></nav></div></header>
 <main id="main">${inner}</main>
 <footer class="foot"><div class="wrap"><div class="cols">
 <div><a class="brand oneline" href="${ctx.url('home')}">${SEAL}<b>Conspiracy Theories <span>Explained</span></b></a><p class="tagline">${TAG}</p><p>${esc(home.footer.line)}</p></div>
-<div><h2>Explore</h2><ul>${[['videos', 'Videos'], ['books', 'Books'], ['blog', 'Blog'], ...(toolkit ? [['toolkit', toolkit.footerLink || "Researcher's Toolkit"]] : []), ['free', 'Free downloads'], ['about', 'About'], ['contact', 'Contact']].map(([s, t]) => `<li><a href="${ctx.url(s)}">${t}</a></li>`).join('')}</ul></div>
+<div><h2>Explore</h2><ul>${[['videos', 'Videos'], ['books', 'Books'], ['blog', 'Blog'], ...(toolkit ? [['toolkit', toolkit.footerLink || "Researcher's Toolkit"]] : []), ['about', 'About'], ['contact', 'Contact']].map(([s, t]) => `<li><a href="${ctx.url(s)}">${t}</a></li>`).join('')}</ul></div>
 <div><h2>Legal</h2><ul>${[['privacy', 'Privacy Policy'], ['terms', 'Terms of Use'], ['disclaimer', 'Disclaimer'], ['affiliate-disclosure', 'Affiliate Disclosure'], ['cookies', 'Cookie Policy'], ['refunds', 'Refund Policy']].map(([s, t]) => `<li><a href="${ctx.url(s)}">${t}</a></li>`).join('')}</ul></div>
 <div><h2>Follow</h2><ul>${soc.map(([k, u]) => `<li><a href="${esc(u)}" rel="noopener">${names[k] || k}</a></li>`).join('')}</ul></div>
 </div><p class="legal"><span>&copy; ${new Date().getFullYear()} ${esc(site.company)}. All rights reserved.</span><span>${esc(home.footer.note)}</span></p></div></footer>`;

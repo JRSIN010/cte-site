@@ -37,4 +37,4 @@ Whether that's true is a mystery of its own.
 
 - [Watch the case files](page:videos)
 - [See the books](page:books)
-- [Get the free Evidence Checklist](page:free)
+- [Get the free Researcher's Toolkit](page:toolkit)
