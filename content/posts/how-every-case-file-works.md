@@ -30,4 +30,4 @@ And then I stop. I do not hand you an answer. You have a brain and you get to us
 
 Because real cover-ups have happened. And because some wild stories are just stories. The only way to tell them apart is to check.
 
-Want a tool for that? [Get the free Evidence Checklist](page:free). It is one page with 10 questions you can use on any claim.
+Want a tool for that? [Get the free Researcher's Toolkit](page:toolkit). It has 10 checklists you can use on any claim.

@@ -34,4 +34,4 @@ The whole collection holds more than six million pages. Most of it was already o
 
 Then you compare. What does the official story say? What do the papers say? Where do they match, and where do they not?
 
-That is what my book [Case Never Closed: The JFK Assassination Cover-Up in the Government's Own Declassified Words](page:book-case-never-closed) does, chapter by chapter. And if you want the full list of free archives, [get the Declassified Reading List](page:free).
+That is what my book [Case Never Closed: The JFK Assassination Cover-Up in the Government's Own Declassified Words](page:book-case-never-closed) does, chapter by chapter. And if you want to find original documents yourself, [get the free Researcher's Toolkit](page:toolkit).

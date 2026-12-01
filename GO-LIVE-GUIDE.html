@@ -324,7 +324,9 @@ a.thumb:hover .play,button.thumb:hover .play{background:var(--red);border-color:
 <p><strong>Free email address:</strong> in Cloudflare, open <strong>Email</strong>, then <strong>Email Routing</strong>. Create contact@conspiracytheoriesexplained.com and forward it to your own inbox.</p>
 <h2>Step 5. Connect the three tools</h2>
 <h3>Email list (Kit)</h3>
-<ol><li>Make a free account at kit.com and create a <strong>Form</strong>.</li><li>In the form's settings, set &quot;after someone signs up&quot; to send them to `https://conspiracytheoriesexplained.com/thanks/`. That page hands over both free PDFs, so you do not need any paid automation.</li><li>Copy the form's embed code and give it to Claude. Claude will put the right address into `newsletter.action` in `content/site.json`.</li></ol>
+<p>Done. Each free download has its own Kit form and its own sign-up page on the site:</p>
+<ul><li><strong>The Researcher's Toolkit</strong> (Kit form 10266658): the Toolkit page in the menu, plus the sign-up box near the bottom of most pages. Words are in `content/toolkit.json`.</li><li><strong>Reader bonuses</strong> (one Kit form per book, like 10266486 for Two Words): hidden pages at `/bonus/&lt;book&gt;/`. Words are in `content/bonuses.json`.</li></ul>
+<p>Kit sends the email with the download, so you do not need any paid automation.</p>
 <p>Why Kit: its free plan allows up to 10,000 subscribers. MailerLite's free plan dropped to 250 in June 2026.</p>
 <h3>Contact form (Formspree)</h3>
 <ol><li>Make a free account at formspree.io and create a form. Send it to your contact@ address.</li><li>Copy the form address. It looks like `https://formspree.io/f/abcd1234`.</li><li>Paste it into `contactForm.action` in `content/site.json`.</li></ol>
@@ -347,6 +349,6 @@ a.thumb:hover .play,button.thumb:hover .play{background:var(--red);border-color:
 <h2>About the legal pages</h2>
 <p>The site has six: Privacy, Terms, Disclaimer, Affiliate Disclosure, Cookies and Refunds. They are plain-language starting points that fit how this site works. I am not a lawyer. Before you sell, have a lawyer look them over, mainly for your state or country.</p>
 <h2>Things to say to Claude</h2>
-<ul><li>&quot;Add this video to my site. The YouTube link is ...&quot;</li><li>&quot;Write a blog post from this video script and add it to the site.&quot;</li><li>&quot;My JFK book is live on Amazon. Here is the link. Update the site.&quot;</li><li>&quot;Change the home page headline to ...&quot;</li><li>&quot;Make a new free download about ... and add it to the Free page.&quot;</li></ul>
+<ul><li>&quot;Add this video to my site. The YouTube link is ...&quot;</li><li>&quot;Write a blog post from this video script and add it to the site.&quot;</li><li>&quot;My JFK book is live on Amazon. Here is the link. Update the site.&quot;</li><li>&quot;Change the home page headline to ...&quot;</li><li>&quot;Make a new free download about ... with its own Kit form and sign-up page.&quot;</li></ul>
 <h2>What is in the folder</h2>
 <ul><li>`content` holds your words and settings. This is the only folder you need to touch.</li><li>`images` holds your covers.</li><li>`downloads` holds your free PDFs.</li><li>`dist` is the finished website. This is what goes online.</li><li>`build.js` turns `content` into `dist`. Claude or Cloudflare runs it. You do not have to.</li></ul></article></div></section></body></html>
