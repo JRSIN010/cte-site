@@ -1,4 +1,5 @@
 ---
+order: 4
 title: The JFK Files: Where to Read Them Yourself
 date: 2026-11-12
 tag: COVER-UPS · CASE FILE 03

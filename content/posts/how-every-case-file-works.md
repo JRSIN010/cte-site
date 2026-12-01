@@ -1,4 +1,5 @@
 ---
+order: 1
 title: How Every Case File Works
 date: 2026-11-10
 tag: START HERE

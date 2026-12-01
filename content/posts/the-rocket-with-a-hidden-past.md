@@ -1,4 +1,5 @@
 ---
+order: 3
 title: The Rocket With a Hidden Past
 date: 2026-11-18
 tag: COVER-UPS · CASE FILE 02
