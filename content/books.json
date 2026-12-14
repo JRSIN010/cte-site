@@ -2,7 +2,7 @@
   { "slug": "conspiracy-theory-two-words-that-changed-the-world", "title": "Conspiracy Theory: Two Words That Changed the World", "coverLines": ["CONSPIRACY", "THEORY"], "redLine": 1,
     "subtitle": "The Strange History of Conspiracy Theories, Cover-Ups and the Minds Caught Between Them",
     "author": "JR Korvus", "stamp": "DECLASSIFIED", "caseLabel": "CASE FILE · ROME TO TODAY", "cover": "cover-conspiracy-theory.jpg",
-    "status": "Coming soon", "amazonUrl": "", "directUrl": "", "formats": "",
+    "status": "Out now on Kindle", "amazonUrl": "https://www.amazon.com/dp/B0HTKHWNC8", "directUrl": "", "formats": "",
     "blurb": "Two men each believed powerful people were hiding a crime. One was right and helped end a 40-year medical scandal. The other was wrong and walked into a pizza shop with a rifle. This book follows the strange history of conspiracy theories and asks how to tell a real cover-up from a false story.",
     "inside": [
       "An introduction, 13 chapters and a conclusion",
@@ -11,6 +11,19 @@
       "Real cover-ups that turned out to be true, like the Tuskegee study and the FBI break-in of 1971",
       "Why our brains see patterns, and the real people hurt by false stories",
       "Notes and sources for every chapter"
+    ] },
+  { "slug": "morning-after-christmas", "title": "Morning After Christmas", "coverLines": ["MORNING AFTER", "CHRISTMAS"], "redLine": 1,
+    "subtitle": "The JonBenét Ramsey Case Hour By Hour and The Thirty-Year Search for an Answer",
+    "author": "JR Korvus", "stamp": "UNSOLVED", "caseLabel": "CASE FILE · BOULDER 1996", "cover": "cover-morning-after-christmas.jpg",
+    "status": "Out December 16th, 2026", "amazonUrl": "https://www.amazon.com/dp/B0HVTPP5ZY", "directUrl": "", "formats": "Kindle",
+    "blurb": "At 5:52 in the morning on December 26th, 1996, a mother in Boulder, Colorado, called 911 and said her daughter had been kidnapped. Thirty years later, no one has ever been charged. This book follows the first day hour by hour, and the thirty-year search for an answer, and tests every theory against the evidence.",
+    "inside": [
+      "An introduction, 14 chapters and a conclusion",
+      "The first day, hour by hour, from the 911 call to the search of the basement",
+      "The ransom note, and why experts still argue over who wrote it",
+      "Thirteen months of a secret grand jury, and the vote kept hidden for fourteen years",
+      "Touch DNA, genetic genealogy and the last tiny sample that may get only one shot",
+      "Every major theory tested and labeled, and every source listed"
     ] },
   { "slug": "the-paperclip-secret", "title": "The Paperclip Secret", "coverLines": ["THE", "PAPERCLIP", "SECRET"], "redLine": 2,
     "subtitle": "How America Hid the Crimes of Hitler's Scientists to Win the Race to the Moon",
