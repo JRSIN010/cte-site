@@ -45,6 +45,50 @@
         "spamTip": "No email after 5 minutes? Look in your spam or Promotions folder, or search your inbox for \"Your free bonus\".",
         "nextHeading": "While you wait"
       }
+    },
+    {
+      "slug": "morning-after-christmas",
+      "book": "morning-after-christmas",
+      "kitFormId": "10331750",
+
+      "label": "FREE READER BONUS",
+      "title": "Your *free* bonus pack",
+      "intro": "Thank you for reading Morning After Christmas. Here are two free extras, just for readers.",
+
+      "items": [
+        {
+          "image": "bonus-morning-after-christmas-case-files.jpg",
+          "kicker": "BONUS 1 · 13 PAGES",
+          "title": "Case Files: Proven, Debated or Busted?",
+          "desc": "Three more real cases put to the test: the murder of Christine Jessop, the disappearance of Madeleine McCann and the stranger Susan Smith said took her sons."
+        },
+        {
+          "image": "bonus-morning-after-christmas-notes-and-sources.jpg",
+          "kicker": "BONUS 2 · 11 PAGES",
+          "title": "Notes & Sources",
+          "desc": "Every source from the book in one place, grouped by chapter. Click any link and read the original reports for yourself."
+        }
+      ],
+
+      "formLabel": "GET BOTH",
+      "formTitle": "Where should I send them?",
+      "formText": "Type your email. I will send you a button that opens both bonuses as one PDF.",
+      "button": "Send me my bonus",
+      "smallPrint": "You will also get my emails about new books and new videos. You can unsubscribe any time. No spam.",
+
+      "thanks": {
+        "label": "ALMOST THERE",
+        "title": "Check your *email*",
+        "intro": "Your bonus pack is on its way.",
+        "stepsHeading": "Three quick steps",
+        "steps": [
+          "Open the email from JR Korvus. The subject is \"Your free bonus for Morning After Christmas\".",
+          "Click the red \"Send me my bonus\" button.",
+          "Your Reader Bonus Pack opens. Save it so you can read it any time."
+        ],
+        "spamTip": "No email after 5 minutes? Look in your spam or Promotions folder, or search your inbox for \"Your free bonus\".",
+        "nextHeading": "While you wait"
+      }
     }
   ]
 }
