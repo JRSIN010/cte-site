@@ -56,8 +56,8 @@ Open `content/site.json`. Check each line:
 Right now the site draws a cover for each book in your channel's style. To show your real covers, save them into the `images` folder with these exact names:
 
 - `cover-conspiracy-theory.jpg`
+- `cover-morning-after-christmas.jpg`
 - `cover-the-paperclip-secret.jpg`
-- `cover-case-never-closed.jpg`
 
 The site picks them up by itself the next time it builds.
 
@@ -165,7 +165,7 @@ The site has six: Privacy, Terms, Disclaimer, Affiliate Disclosure, Cookies and 
 
 - "Add this video to my site. The YouTube link is ..."
 - "Write a blog post from this video script and add it to the site."
-- "My JFK book is live on Amazon. Here is the link. Update the site."
+- "My Paperclip book is live on Amazon. Here is the link. Update the site."
 - "Change the home page headline to ..."
 - "Make a new free download about ... with its own Kit form and sign-up page."
 

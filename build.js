@@ -178,7 +178,7 @@ ${home.steps.items.map((it, i) => `<li><span class="pin c"></span><span class="n
 ${magnetBand(ctx)}
 <section class="band cork"><div class="wrap">
 <div class="band-head"><p class="label">${esc(home.blog.label)}</p><h2 class="h-sec">${hl(home.blog.headline)}</h2></div>
-<div class="posts">${posts.slice(0, 3).map(p => pcard(p, ctx)).join('')}</div>
+<div class="posts">${posts.filter(p => p.tag !== 'START HERE').slice(0, 3).map(p => pcard(p, ctx)).join('')}</div>
 <div class="band-foot"><a class="btn" href="${ctx.url('blog')}">${esc(home.blog.button)}</a></div>
 </div></section>`);
 

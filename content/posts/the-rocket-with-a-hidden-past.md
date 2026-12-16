@@ -1,8 +1,8 @@
 ---
-order: 3
+order: 4
 title: The Rocket With a Hidden Past
 date: 2026-11-18
-tag: COVER-UPS · CASE FILE 02
+tag: COVER-UPS · CASE FILE 03
 description: The Moon rocket was one of America's proudest moments. Some of the men behind it had run a Nazi rocket factory. The story behind The Paperclip Secret.
 ---
 On **July 16, 1969**, a giant white rocket called the Saturn V lifted off in Florida. It carried three men to the Moon. Crowds cheered. Some cried.
