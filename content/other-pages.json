@@ -26,7 +26,7 @@
   },
 
   "booksPage": {
-    "label": "THE BOOKS",
+    "label": "BOOKS",
     "title": "Books by {author}",
     "intro": "Real cases. Real documents. Both sides. Each book is the full version of a case file.",
     "detailsButton": "Details"
