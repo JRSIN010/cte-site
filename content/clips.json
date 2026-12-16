@@ -1,0 +1,11 @@
+{
+  "_how_to_edit": "Your TikTok and Instagram clips for the Videos page. To add a clip: copy its link from TikTok or Instagram (Share > Copy link), paste it between the quote marks after \"link\", and give it a short title. Put the newest clip at the top. Use \"cork\" or \"gray\" for the card look. To remove a clip, delete its whole line. If a list is empty, the page shows a Follow button instead.",
+
+  "tiktok": [
+  ],
+
+  "instagram": [
+  ],
+
+  "_example": { "link": "https://www.tiktok.com/@CTExplainedTV/video/1234567890123456789", "title": "The ransom note", "style": "gray" }
+}

@@ -152,6 +152,13 @@ p{margin:0}
 .thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
 a.thumb:hover .play,button.thumb:hover .play{background:var(--red);border-color:#fff5e4}
 .thumb.short{aspect-ratio:9/16;max-width:16rem}
+.grid.clips{grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))}
+.clipcard{max-width:18rem}
+.thumb.clip{max-width:none}
+.thumb.clip .ttl{top:24cqw;font-size:12cqw}
+.thumb.clip .badge{width:10cqw;height:10cqw;font-size:3.4cqw}
+.thumb.clip .cat{font-size:4.2cqw}
+.thumb.clip .play{font-size:max(4.4cqw,.7rem)}
 
 /* ---------- pinned how-it-works notes ---------- */
 .steps{display:grid;gap:2rem 1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));list-style:none;margin:0;padding:0}
@@ -319,7 +326,7 @@ a.thumb:hover .play,button.thumb:hover .play{background:var(--red);border-color:
 </div></section>
 
 <section class="band gray-ctx"><div class="wrap">
-<div class="band-head"><p class="label">ON YOUTUBE</p><h2 class="h-sec">Latest <em>case files</em></h2></div>
+<div class="band-head"><p class="label">VIDEOS</p><h2 class="h-sec">Latest <em>case files</em></h2></div>
 <div class="grid"><article class="vcard"><div class="thumb t-cork soon" role="img" aria-label="Conspiracy Theory: Two Words That Changed the World. Video coming soon."><span class="badge">CTE</span><span class="pinv"></span>
 <span class="photo"><span class="ph"><i style="width:80%"></i><i style="width:55%"></i><i style="width:70%"></i></span><small>ROME TO TODAY</small></span>
 <span class="ttl"><span>TWO</span><span>WORDS</span></span>
@@ -343,7 +350,7 @@ a.thumb:hover .play,button.thumb:hover .play{background:var(--red);border-color:
 </ol></div></section>
 
 <section class="band dark"><div class="wrap">
-<div class="band-head"><p class="label">THE BOOKS</p><h2 class="h-sec">Go deeper than a <em>video</em> can</h2><p class="lede">Each case file starts as a book by JR Korvus. The videos are the short version. The books hold the full story and the sources.</p></div>
+<div class="band-head"><p class="label">BOOKS</p><h2 class="h-sec">Go deeper than a <em>video</em> can</h2><p class="lede">Each case file starts as a book by JR Korvus. The videos are the short version. The books hold the full story and the sources.</p></div>
 <div class="shelf"><article class="bcard"><a class="cover img" href="#book-conspiracy-theory-two-words-that-changed-the-world" aria-label="Conspiracy Theory: Two Words That Changed the World"><img src="images/cover-conspiracy-theory.jpg" alt="Cover of Conspiracy Theory: Two Words That Changed the World"></a><p class="status">Out now on Kindle</p><h3><a href="#book-conspiracy-theory-two-words-that-changed-the-world">Conspiracy Theory: Two Words That Changed the World</a></h3><p>Two men each believed powerful people were hiding a crime. One was right and helped end a 40-year medical scandal. The other was wrong and walked into a pizza shop with a rifle. This book follows the strange history of conspiracy theories and asks how to tell a real cover-up from a false story.</p><div class="acts"><a class="btn small paper" href="#book-conspiracy-theory-two-words-that-changed-the-world">About this book</a></div></article><article class="bcard"><a class="cover img" href="#book-morning-after-christmas" aria-label="Morning After Christmas"><img src="images/cover-morning-after-christmas.jpg" alt="Cover of Morning After Christmas"></a><p class="status">Out now on Kindle</p><h3><a href="#book-morning-after-christmas">Morning After Christmas</a></h3><p>At 5:52 in the morning on December 26th, 1996, a mother in Boulder, Colorado, called 911 and said her daughter had been kidnapped. Thirty years later, no one has ever been charged. This book follows the first day hour by hour, and the thirty-year search for an answer, and tests every theory against the evidence.</p><div class="acts"><a class="btn small paper" href="#book-morning-after-christmas">About this book</a></div></article><article class="bcard"><a class="cover img" href="#book-the-paperclip-secret" aria-label="The Paperclip Secret"><img src="images/cover-the-paperclip-secret.jpg" alt="Cover of The Paperclip Secret"></a><p class="status">Coming soon</p><h3><a href="#book-the-paperclip-secret">The Paperclip Secret</a></h3><p>In 1969 the world cheered as a giant rocket carried men to the Moon. Few knew that some of the men behind it had run a Nazi rocket factory where thousands of prisoners died. This book shows how their pasts were hidden, and how the truth finally came out.</p><div class="acts"><a class="btn small paper" href="#book-the-paperclip-secret">About this book</a></div></article></div>
 </div></section>
 <section class="band"><div class="wrap magnet">
@@ -363,8 +370,8 @@ a.thumb:hover .play,button.thumb:hover .play{background:var(--red);border-color:
 <div class="posts"><a class="pcard" href="#post-two-men-who-saw-a-plot"><span class="pin c"></span><span class="k">COVER-UPS · CASE FILE 01</span><h3>Two Men Who Saw a Plot</h3><p>One man was right about a secret crime. One was wrong. The story behind the new book, Conspiracy Theory: Two Words That Changed the World.</p></a><a class="pcard" href="#post-the-morning-with-two-clocks"><span class="pin c"></span><span class="k">UNSOLVED · CASE FILE 02</span><h3>The Morning With Two Clocks</h3><p>A 911 call, a ransom note on the stairs and a door that stayed shut. The story behind the new book, Morning After Christmas.</p></a><a class="pcard" href="#post-the-rocket-with-a-hidden-past"><span class="pin c"></span><span class="k">COVER-UPS · CASE FILE 03</span><h3>The Rocket With a Hidden Past</h3><p>The Moon rocket was one of America's proudest moments. Some of the men behind it had run a Nazi rocket factory. The story behind The Paperclip Secret.</p></a></div>
 <div class="band-foot"><a class="btn" href="#blog">Read all case notes</a></div>
 </div></section></div>
-<div class="pv" id="pv-videos" hidden><header class="page-head"><div class="wrap"><p class="label">ON YOUTUBE</p><h1>Case File Videos</h1><p>Each video takes one case and walks through the theory, the evidence and both sides. Click a video to play it here.</p></div></header>
-<section class="band cork"><div class="wrap"><div class="grid"><article class="vcard"><div class="thumb t-cork soon" role="img" aria-label="Conspiracy Theory: Two Words That Changed the World. Video coming soon."><span class="badge">CTE</span><span class="pinv"></span>
+<div class="pv" id="pv-videos" hidden><header class="page-head"><div class="wrap"><p class="label">VIDEOS</p><h1>Case File Videos</h1><p>Watch the cases on YouTube, TikTok and Instagram. Each video walks through the theory, the evidence and both sides. Click a video to play it here.</p></div></header>
+<section class="band cork"><div class="wrap"><div class="band-head"><p class="label">YOUTUBE</p><h2 class="h-sec">Full <em>case files</em></h2></div><div class="grid"><article class="vcard"><div class="thumb t-cork soon" role="img" aria-label="Conspiracy Theory: Two Words That Changed the World. Video coming soon."><span class="badge">CTE</span><span class="pinv"></span>
 <span class="photo"><span class="ph"><i style="width:80%"></i><i style="width:55%"></i><i style="width:70%"></i></span><small>ROME TO TODAY</small></span>
 <span class="ttl"><span>TWO</span><span>WORDS</span></span>
 <span class="cat">COVER-UPS · CASE FILE 01</span><span class="play">Coming soon</span></div><div class="txt"><h3>Conspiracy Theory: Two Words That Changed the World</h3><p>Some secret plots were real. Some were not. Here is how two words changed the way we argue about the truth.</p><a class="more" href="#book-conspiracy-theory-two-words-that-changed-the-world">From the book: Conspiracy Theory: Two Words That Changed the World &rarr;</a></div></article><article class="vcard"><div class="thumb t-gray soon" role="img" aria-label="Morning After Christmas. Video coming soon."><span class="badge">CTE</span><span class="pinv"></span>
@@ -375,7 +382,11 @@ a.thumb:hover .play,button.thumb:hover .play{background:var(--red);border-color:
 <span class="ttl"><span>THE</span><span>PAPERCLIP</span></span>
 <span class="cat">COVER-UPS · CASE FILE 03</span><span class="play">Coming soon</span></div><div class="txt"><h3>The Paperclip Secret</h3><p>The rocket that went to the Moon had a hidden past. What the files say about Hitler's scientists in America.</p><a class="more" href="#book-the-paperclip-secret">From the book: The Paperclip Secret &rarr;</a></div></article></div>
 
-<div class="band-foot"><a class="btn" href="https://www.youtube.com/@CTExplainedTV" rel="noopener">Subscribe on YouTube</a></div></div></section><section class="band"><div class="wrap magnet">
+<div class="band-foot"><a class="btn" href="https://www.youtube.com/@CTExplainedTV" rel="noopener">Subscribe on YouTube</a></div></div></section><section class="band"><div class="wrap"><div class="band-head"><p class="label">TIKTOK</p><h2 class="h-sec">Clips on <em>TikTok</em></h2></div>
+<p class="lede">New clips are on the way. Follow along so you see them first.</p>
+<div class="band-foot"><a class="btn" href="https://www.tiktok.com/@CTExplainedTV" rel="noopener">Follow on TikTok</a></div></div></section><section class="band cork"><div class="wrap"><div class="band-head"><p class="label">INSTAGRAM</p><h2 class="h-sec">Clips on <em>Instagram</em></h2></div>
+<p class="lede">New clips are on the way. Follow along so you see them first.</p>
+<div class="band-foot"><a class="btn" href="https://www.instagram.com/CTExplainedTV" rel="noopener">Follow on Instagram</a></div></div></section><section class="band"><div class="wrap magnet">
 <div class="doc" aria-hidden="true"><span class="pin c"></span><p class="label">FREE DOWNLOAD</p><h3>The Researcher's Toolkit</h3>
 <ol><li>The &quot;Is It Proof?&quot; Checklist</li><li>Spot the Label</li><li>Red Flags of a Weak Theory</li><li>The Both Sides Checklist</li><li>Find the Original Document</li></ol><p>... and 5 more.</p><span class="stamp">FREE</span></div>
 <div class="copy"><p class="label">FREE · 15 PAGES</p><h2 class="h-sec">Test any theory with <em>10 checklists</em></h2>
@@ -387,7 +398,7 @@ a.thumb:hover .play,button.thumb:hover .play{background:var(--red);border-color:
 <p class="form-msg" role="status" hidden></p>
 </form>
 <p class="fine">No spam. Unsubscribe any time. <a href="#privacy">Privacy Policy</a>.</p></div></div></section></div>
-<div class="pv" id="pv-books" hidden><header class="page-head"><div class="wrap"><p class="label">THE BOOKS</p><h1>Books by JR Korvus</h1><p>Real cases. Real documents. Both sides. Each book is the full version of a case file.</p></div></header>
+<div class="pv" id="pv-books" hidden><header class="page-head"><div class="wrap"><p class="label">BOOKS</p><h1>Books by JR Korvus</h1><p>Real cases. Real documents. Both sides. Each book is the full version of a case file.</p></div></header>
 <section class="band"><div class="wrap"><div class="shelf"><article class="bcard"><a class="cover img" href="#book-conspiracy-theory-two-words-that-changed-the-world" aria-label="Conspiracy Theory: Two Words That Changed the World"><img src="images/cover-conspiracy-theory.jpg" alt="Cover of Conspiracy Theory: Two Words That Changed the World"></a><p class="status">Out now on Kindle</p><h3><a href="#book-conspiracy-theory-two-words-that-changed-the-world">Conspiracy Theory: Two Words That Changed the World</a></h3><p><em>The Strange History of Conspiracy Theories, Cover-Ups and the Minds Caught Between Them</em></p><p>Two men each believed powerful people were hiding a crime. One was right and helped end a 40-year medical scandal. The other was wrong and walked into a pizza shop with a rifle. This book follows the strange history of conspiracy theories and asks how to tell a real cover-up from a false story.</p><div class="acts"><a class="btn" href="https://www.amazon.com/dp/B0HTKHWNC8" rel="noopener">Buy on Amazon</a><a class="btn small paper" href="#book-conspiracy-theory-two-words-that-changed-the-world">Details</a></div></article><article class="bcard"><a class="cover img" href="#book-morning-after-christmas" aria-label="Morning After Christmas"><img src="images/cover-morning-after-christmas.jpg" alt="Cover of Morning After Christmas"></a><p class="status">Out now on Kindle</p><h3><a href="#book-morning-after-christmas">Morning After Christmas</a></h3><p><em>The JonBenét Ramsey Case Hour By Hour and The Thirty-Year Search for an Answer</em></p><p>At 5:52 in the morning on December 26th, 1996, a mother in Boulder, Colorado, called 911 and said her daughter had been kidnapped. Thirty years later, no one has ever been charged. This book follows the first day hour by hour, and the thirty-year search for an answer, and tests every theory against the evidence.</p><div class="acts"><a class="btn" href="https://www.amazon.com/dp/B0HVTPP5ZY" rel="noopener">Buy on Amazon</a><a class="btn small paper" href="#book-morning-after-christmas">Details</a></div></article><article class="bcard"><a class="cover img" href="#book-the-paperclip-secret" aria-label="The Paperclip Secret"><img src="images/cover-the-paperclip-secret.jpg" alt="Cover of The Paperclip Secret"></a><p class="status">Coming soon</p><h3><a href="#book-the-paperclip-secret">The Paperclip Secret</a></h3><p><em>How America Hid the Crimes of Hitler's Scientists to Win the Race to the Moon</em></p><p>In 1969 the world cheered as a giant rocket carried men to the Moon. Few knew that some of the men behind it had run a Nazi rocket factory where thousands of prisoners died. This book shows how their pasts were hidden, and how the truth finally came out.</p><div class="acts"><a class="btn" href="#toolkit">Tell me when it is out</a><a class="btn small paper" href="#book-the-paperclip-secret">Details</a></div></article></div></div></section><section class="band"><div class="wrap magnet">
 <div class="doc" aria-hidden="true"><span class="pin c"></span><p class="label">FREE DOWNLOAD</p><h3>The Researcher's Toolkit</h3>
 <ol><li>The &quot;Is It Proof?&quot; Checklist</li><li>Spot the Label</li><li>Red Flags of a Weak Theory</li><li>The Both Sides Checklist</li><li>Find the Original Document</li></ol><p>... and 5 more.</p><span class="stamp">FREE</span></div>
@@ -794,6 +805,24 @@ a.thumb:hover .play,button.thumb:hover .play{background:var(--red);border-color:
     f.allowFullscreen = true;
     t.appendChild(f);
     t.removeAttribute('data-yt');
+  });
+
+  // 1b. TikTok and Instagram clips: the player loads only after a click, like the YouTube videos.
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-embed]');
+    if (!t || preview) return;
+    var src = t.getAttribute('data-embed');
+    if (!/^https:\/\/www\.(tiktok|instagram)\.com\//.test(src)) return; // anything else just opens as a link
+    e.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = src;
+    f.title = t.getAttribute('aria-label') || 'Clip';
+    f.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
+    f.allowFullscreen = true;
+    f.setAttribute('scrolling', 'no');
+    t.appendChild(f);
+    t.removeAttribute('data-embed');
+    t.removeAttribute('href');
   });
 
   // 2. Forms: show a clear note when a form is not connected yet.

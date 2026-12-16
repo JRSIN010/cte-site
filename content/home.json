@@ -21,7 +21,7 @@
   },
 
   "videos": {
-    "label": "ON YOUTUBE",
+    "label": "VIDEOS",
     "headline": "Latest *case files*",
     "button": "See all videos",
     "subscribeButton": "Subscribe on YouTube"
@@ -39,7 +39,7 @@
   },
 
   "books": {
-    "label": "THE BOOKS",
+    "label": "BOOKS",
     "headline": "Go deeper than a *video* can",
     "intro": "Each case file starts as a book by {author}. The videos are the short version. The books hold the full story and the sources.",
     "button": "About this book"

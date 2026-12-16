@@ -16,6 +16,24 @@
     t.removeAttribute('data-yt');
   });
 
+  // 1b. TikTok and Instagram clips: the player loads only after a click, like the YouTube videos.
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-embed]');
+    if (!t || preview) return;
+    var src = t.getAttribute('data-embed');
+    if (!/^https:\/\/www\.(tiktok|instagram)\.com\//.test(src)) return; // anything else just opens as a link
+    e.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = src;
+    f.title = t.getAttribute('aria-label') || 'Clip';
+    f.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
+    f.allowFullscreen = true;
+    f.setAttribute('scrolling', 'no');
+    t.appendChild(f);
+    t.removeAttribute('data-embed');
+    t.removeAttribute('href');
+  });
+
   // 2. Forms: show a clear note when a form is not connected yet.
   document.addEventListener('submit', function (e) {
     var form = e.target;

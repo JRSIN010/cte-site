@@ -9,6 +9,18 @@ const ROOT = __dirname, C = p => path.join(ROOT, 'content', p);
 const read = p => fs.readFileSync(p, 'utf8');
 const json = p => JSON.parse(read(C(p)));
 const site = json('site.json'), books = json('books.json'), videos = json('videos.json'), home = json('home.json'), pg = json('other-pages.json');
+// TikTok and Instagram clips for the Videos page: content/clips.json (paste a clip's link, the page does the rest)
+const clipsFile = fs.existsSync(C('clips.json')) ? json('clips.json') : {};
+function clipFrom(c, platform) {
+  const link = String((c && c.link) || '').trim().split(/[?#]/)[0];
+  let m, embed = '';
+  if (platform === 'tiktok' && (m = link.match(/^https:\/\/(?:www\.)?tiktok\.com\/@[\w.]+\/video\/(\d{6,25})\/?$/))) embed = 'https://www.tiktok.com/player/v1/' + m[1];
+  if (platform === 'instagram' && (m = link.match(/^https:\/\/(?:www\.)?instagram\.com\/(?:[\w.]+\/)?(reel|p)\/([\w-]{5,40})\/?$/))) embed = 'https://www.instagram.com/' + m[1] + '/' + m[2] + '/embed/';
+  if (!embed) { if (link) console.warn(`clips.json: skipped a ${platform} link that does not look like a clip link: ${link}`); return null; }
+  return { link, embed, platform, title: String(c.title || ''), style: c.style === 'gray' ? 'gray' : 'cork' };
+}
+const clips = { tiktok: (clipsFile.tiktok || []).map(c => clipFrom(c, 'tiktok')).filter(Boolean),
+  instagram: (clipsFile.instagram || []).map(c => clipFrom(c, 'instagram')).filter(Boolean) };
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const hl = t => esc(t).replace(/\*([^*]+)\*/g, '<em>$1</em>'); // *stars* make words red
 const exists = p => fs.existsSync(path.join(ROOT, p));
@@ -106,6 +118,25 @@ function thumb(v, ctx) {
   const real = ctx.preview ? '' : `<img class="real" src="https://i.ytimg.com/vi/${esc(v.youtubeId)}/hqdefault.jpg" alt="" loading="lazy">`;
   return `<a class="${cls}" href="https://www.youtube.com/watch?v=${esc(v.youtubeId)}" data-yt="${esc(v.youtubeId)}" aria-label="Play video: ${esc(v.title)}" rel="noopener">${art}${real}<span class="play">${esc(pg.videoCards.play)}</span></a>`;
 }
+const PLATFORM = { tiktok: 'TikTok', instagram: 'Instagram' };
+function clipCard(c, ctx) {
+  const words = c.title.split(/\s+/).filter(Boolean), half = Math.ceil(words.length / 2);
+  const lines = words.length > 1 ? [words.slice(0, half).join(' '), words.slice(half).join(' ')] : [c.title];
+  const art = `<span class="badge">CTE</span><span class="pinv"></span>
+<span class="ttl">${lines.map(l => `<span>${esc(l)}</span>`).join('')}</span>
+<span class="cat">${esc(PLATFORM[c.platform].toUpperCase())} CLIP</span>`;
+  const cls = `thumb t-${c.style} short clip`;
+  const play = ctx.preview ? '' : ` data-embed="${esc(c.embed)}"`;
+  return `<article class="vcard clipcard"><a class="${cls}" href="${esc(c.link)}"${play} aria-label="Play clip: ${esc(c.title)}" rel="noopener">${art}<span class="play">${esc(pg.videoCards.play)}</span></a>
+<div class="txt"><h3>${esc(c.title)}</h3><a class="more" href="${esc(c.link)}" rel="noopener">${esc(pg.videosPage.watchOn || 'Watch on')} ${PLATFORM[c.platform]} &rarr;</a></div></article>`;
+}
+function clipBand(platform, ctx, tone) {
+  const vp = pg.videosPage, list = clips[platform], follow = site.social[platform];
+  if (!list.length && !follow) return '';
+  return `<section class="band${tone ? ' ' + tone : ''}"><div class="wrap"><div class="band-head"><p class="label">${esc(vp[platform + 'Label'])}</p><h2 class="h-sec">${hl(vp[platform + 'Headline'])}</h2></div>
+${list.length ? `<div class="grid clips">${list.map(c => clipCard(c, ctx)).join('')}</div>` : `<p class="lede">${esc(vp.noClipsYet)}</p>`}
+${follow ? `<div class="band-foot"><a class="btn" href="${esc(follow)}" rel="noopener">${esc(vp[platform + 'Button'])}</a></div>` : ''}</div></section>`;
+}
 function vcard(v, ctx) {
   const b = books.find(x => x.slug === v.book);
   return `<article class="vcard">${thumb(v, ctx)}<div class="txt"><h3>${esc(v.title)}</h3><p>${esc(v.summary)}</p>${b ? `<a class="more" href="${ctx.url('book-' + b.slug)}">${esc(pg.videoCards.fromTheBook)} ${esc(b.title)} &rarr;</a>` : ''}</div></article>`;
@@ -183,10 +214,10 @@ ${magnetBand(ctx)}
 </div></section>`);
 
   const longs = videos.filter(v => !v.short), shorts = videos.filter(v => v.short);
-  add('videos', 'Videos', 'Every case file video and Short from Conspiracy Theories Explained.', pageHead(pg.videosPage.label, esc(pg.videosPage.title), pg.videosPage.intro) + `
-<section class="band cork"><div class="wrap"><div class="grid">${longs.map(v => vcard(v, ctx)).join('')}</div>
+  add('videos', 'Videos', 'Every case file video, Short and clip from Conspiracy Theories Explained, on YouTube, TikTok and Instagram.', pageHead(pg.videosPage.label, esc(pg.videosPage.title), pg.videosPage.intro) + `
+<section class="band cork"><div class="wrap">${pg.videosPage.youtubeLabel ? `<div class="band-head"><p class="label">${esc(pg.videosPage.youtubeLabel)}</p><h2 class="h-sec">${hl(pg.videosPage.youtubeHeadline)}</h2></div>` : ''}<div class="grid">${longs.map(v => vcard(v, ctx)).join('')}</div>
 ${shorts.length ? `<div class="band-head" style="margin-top:3rem"><p class="label">${esc(pg.videosPage.shortsLabel)}</p><h2 class="h-sec">${hl(pg.videosPage.shortsHeadline)}</h2></div><div class="grid">${shorts.map(v => vcard(v, ctx)).join('')}</div>` : ''}
-${yt ? `<div class="band-foot"><a class="btn" href="${esc(yt)}" rel="noopener">${esc(home.videos.subscribeButton)}</a></div>` : ''}</div></section>${magnetBand(ctx)}`);
+${yt ? `<div class="band-foot"><a class="btn" href="${esc(yt)}" rel="noopener">${esc(home.videos.subscribeButton)}</a></div>` : ''}</div></section>${clipBand('tiktok', ctx, '')}${clipBand('instagram', ctx, 'cork')}${magnetBand(ctx)}`);
 
   add('books', 'Books', `Nonfiction books by ${site.author}: real cases, real documents, both sides.`, pageHead(pg.booksPage.label, esc(pg.booksPage.title.replace('{author}', site.author)), pg.booksPage.intro) + `
 <section class="band"><div class="wrap"><div class="shelf">${books.map(b => `<article class="bcard">${cover(b, ctx, true)}<p class="status">${esc(b.status)}</p><h3><a href="${ctx.url('book-' + b.slug)}">${esc(b.title)}</a></h3>${b.subtitle ? `<p><em>${esc(b.subtitle)}</em></p>` : ''}<p>${esc(b.blurb)}</p><div class="acts">${buyButtons(b, ctx)}<a class="btn small paper" href="${ctx.url('book-' + b.slug)}">${esc(pg.booksPage.detailsButton)}</a></div></article>`).join('')}</div></div></section>${magnetBand(ctx)}`);
@@ -346,4 +377,4 @@ copyDir(path.join(ROOT, 'assets/fonts'), path.join(PV, 'fonts'));
 copyDir(path.join(ROOT, 'images'), path.join(PV, 'images'), f => /^(cover|bonus)-.*\.(jpg|jpeg|png|webp)$/i.test(f));
 if (guideMd) write(path.join(ROOT, 'GO-LIVE-GUIDE.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Go-Live Guide</title><style>${css.replace(/__FONTS__/g, 'assets/fonts')}${tableCss}</style></head><body>${pageHead('CONSPIRACY THEORIES EXPLAINED', 'Go-Live Guide')}<section class="band"><div class="wrap"><article class="sheet">${guideHtml}</article></div></section></body></html>`);
 
-console.log(`Built ${sitePages.length + 1} pages into dist/  |  preview/index.html  |  ${posts.length} posts, ${books.length} books, ${videos.length} videos`);
+console.log(`Built ${sitePages.length + 1} pages into dist/  |  preview/index.html  |  ${posts.length} posts, ${books.length} books, ${videos.length} videos, ${clips.tiktok.length} TikTok + ${clips.instagram.length} Instagram clips`);
