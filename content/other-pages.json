@@ -8,11 +8,21 @@
   },
 
   "videosPage": {
-    "label": "ON YOUTUBE",
+    "label": "VIDEOS",
     "title": "Case File Videos",
-    "intro": "Each video takes one case and walks through the theory, the evidence and both sides. Click a video to play it here.",
+    "intro": "Watch the cases on YouTube, TikTok and Instagram. Each video walks through the theory, the evidence and both sides. Click a video to play it here.",
+    "youtubeLabel": "YOUTUBE",
+    "youtubeHeadline": "Full *case files*",
     "shortsLabel": "SHORTS",
-    "shortsHeadline": "Quick *clues*"
+    "shortsHeadline": "Quick *clues*",
+    "tiktokLabel": "TIKTOK",
+    "tiktokHeadline": "Clips on *TikTok*",
+    "tiktokButton": "Follow on TikTok",
+    "instagramLabel": "INSTAGRAM",
+    "instagramHeadline": "Clips on *Instagram*",
+    "instagramButton": "Follow on Instagram",
+    "noClipsYet": "New clips are on the way. Follow along so you see them first.",
+    "watchOn": "Watch on"
   },
 
   "booksPage": {
