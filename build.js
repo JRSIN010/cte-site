@@ -14,7 +14,7 @@ const clipsFile = fs.existsSync(C('clips.json')) ? json('clips.json') : {};
 function clipFrom(c, platform) {
   const link = String((c && c.link) || '').trim().split(/[?#]/)[0];
   let m, embed = '';
-  if (platform === 'tiktok' && (m = link.match(/^https:\/\/(?:www\.)?tiktok\.com\/@[\w.]+\/video\/(\d{6,25})\/?$/))) embed = 'https://www.tiktok.com/player/v1/' + m[1];
+  if (platform === 'tiktok' && (m = link.match(/^https:\/\/(?:www\.)?tiktok\.com\/@[\w.]+\/(?:video|photo)\/(\d{6,25})\/?$/))) embed = 'https://www.tiktok.com/player/v1/' + m[1];
   if (platform === 'instagram' && (m = link.match(/^https:\/\/(?:www\.)?instagram\.com\/(?:[\w.]+\/)?(reel|p)\/([\w-]{5,40})\/?$/))) embed = 'https://www.instagram.com/' + m[1] + '/' + m[2] + '/embed/';
   if (!embed) { if (link) console.warn(`clips.json: skipped a ${platform} link that does not look like a clip link: ${link}`); return null; }
   return { link, embed, platform, title: String(c.title || ''), style: c.style === 'gray' ? 'gray' : 'cork' };
