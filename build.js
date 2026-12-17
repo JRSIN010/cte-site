@@ -17,7 +17,9 @@ function clipFrom(c, platform) {
   if (platform === 'tiktok' && (m = link.match(/^https:\/\/(?:www\.)?tiktok\.com\/@[\w.]+\/(?:video|photo)\/(\d{6,25})\/?$/))) embed = 'https://www.tiktok.com/player/v1/' + m[1];
   if (platform === 'instagram' && (m = link.match(/^https:\/\/(?:www\.)?instagram\.com\/(?:[\w.]+\/)?(reel|p)\/([\w-]{5,40})\/?$/))) embed = 'https://www.instagram.com/' + m[1] + '/' + m[2] + '/embed/';
   if (!embed) { if (link) console.warn(`clips.json: skipped a ${platform} link that does not look like a clip link: ${link}`); return null; }
-  return { link, embed, platform, title: String(c.title || ''), style: c.style === 'gray' ? 'gray' : 'cork' };
+  const cover = typeof c.cover === 'string' && /^[\w.-]+\.(jpe?g|png|webp)$/i.test(c.cover) && fs.existsSync(path.join(ROOT, 'images', c.cover)) ? c.cover : '';
+  if (c.cover && !cover) console.warn(`clips.json: no picture called ${c.cover} in the images folder, so that clip uses the plain card`);
+  return { link, embed, platform, title: String(c.title || ''), style: c.style === 'gray' ? 'gray' : 'cork', cover };
 }
 const clips = { tiktok: (clipsFile.tiktok || []).map(c => clipFrom(c, 'tiktok')).filter(Boolean),
   instagram: (clipsFile.instagram || []).map(c => clipFrom(c, 'instagram')).filter(Boolean) };
@@ -125,9 +127,10 @@ function clipCard(c, ctx) {
   const art = `<span class="badge">CTE</span><span class="pinv"></span>
 <span class="ttl">${lines.map(l => `<span>${esc(l)}</span>`).join('')}</span>
 <span class="cat">${esc(PLATFORM[c.platform].toUpperCase())} CLIP</span>`;
+  const pic = c.cover ? `<img class="real" src="${ctx.asset('images/' + c.cover)}" alt="" loading="lazy">` : '';
   const cls = `thumb t-${c.style} short clip`;
   const play = ctx.preview ? '' : ` data-embed="${esc(c.embed)}"`;
-  return `<article class="vcard clipcard"><a class="${cls}" href="${esc(c.link)}"${play} aria-label="Play clip: ${esc(c.title)}" rel="noopener">${art}<span class="play">${esc(pg.videoCards.play)}</span></a>
+  return `<article class="vcard clipcard"><a class="${cls}" href="${esc(c.link)}"${play} aria-label="Play clip: ${esc(c.title)}" rel="noopener">${pic || art}<span class="play">${esc(pg.videoCards.play)}</span></a>
 <div class="txt"><h3>${esc(c.title)}</h3><a class="more" href="${esc(c.link)}" rel="noopener">${esc(pg.videosPage.watchOn || 'Watch on')} ${PLATFORM[c.platform]} &rarr;</a></div></article>`;
 }
 function clipBand(platform, ctx, tone) {

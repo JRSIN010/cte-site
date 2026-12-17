@@ -1,12 +1,12 @@
 {
-  "_how_to_edit": "Your TikTok and Instagram clips for the Videos page. To add a clip: copy its link from TikTok or Instagram (Share > Copy link), paste it between the quote marks after \"link\", and give it a short title. Put the newest clip at the top. Use \"cork\" or \"gray\" for the card look. To remove a clip, delete its whole line. If a list is empty, the page shows a Follow button instead.",
+  "_how_to_edit": "Your TikTok and Instagram clips for the Videos page. To add a clip: copy its link from TikTok or Instagram (Share > Copy link), paste it between the quote marks after \"link\", and give it a short title. Put the newest clip at the top. Use \"cork\" or \"gray\" for the card look. To give a clip its own cover picture, put the picture in the images folder and write its file name after \"cover\". To remove a clip, delete its whole line. If a list is empty, the page shows a Follow button instead.",
 
   "tiktok": [
-    { "link": "https://www.tiktok.com/@ctexplainedtv/video/7719826568419233038", "title": "The ransom note", "style": "gray" },
-    { "link": "https://www.tiktok.com/@ctexplainedtv/video/7719817593170726157", "title": "Before the thirty years", "style": "cork" },
-    { "link": "https://www.tiktok.com/@ctexplainedtv/photo/7719798908725103886", "title": "Morning After Christmas is out", "style": "gray" },
-    { "link": "https://www.tiktok.com/@ctexplainedtv/video/7719661037930335501", "title": "5:52 AM, December 26, 1996", "style": "cork" },
-    { "link": "https://www.tiktok.com/@ctexplainedtv/photo/7719568494508952845", "title": "Welcome to the case files", "style": "gray" }
+    { "link": "https://www.tiktok.com/@ctexplainedtv/video/7719826568419233038", "title": "The ransom note", "style": "gray", "cover": "clip-ransom-note.jpg" },
+    { "link": "https://www.tiktok.com/@ctexplainedtv/video/7719817593170726157", "title": "Before the thirty years", "style": "cork", "cover": "clip-before-thirty-years.jpg" },
+    { "link": "https://www.tiktok.com/@ctexplainedtv/photo/7719798908725103886", "title": "Morning After Christmas is out", "style": "gray", "cover": "clip-morning-after-christmas.jpg" },
+    { "link": "https://www.tiktok.com/@ctexplainedtv/video/7719661037930335501", "title": "5:52 AM, December 26, 1996", "style": "cork", "cover": "clip-552-am.jpg" },
+    { "link": "https://www.tiktok.com/@ctexplainedtv/photo/7719568494508952845", "title": "Welcome to the case files", "style": "gray", "cover": "clip-welcome.jpg" }
   ],
 
   "instagram": [
