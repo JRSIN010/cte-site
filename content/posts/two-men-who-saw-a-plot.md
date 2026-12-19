@@ -36,4 +36,4 @@ So how do you tell them apart? Both men saw a plot. Both were sure. One stopped 
 
 That question is what my new book is about. It starts with the fire of ancient Rome and walks all the way to today. You will see how the words "conspiracy theory" were born, which cover-ups turned out to be true, and why our brains are so good at seeing patterns, even ones that are not there.
 
-Read more about the book: [Conspiracy Theory: Two Words That Changed the World](page:book-conspiracy-theory-two-words-that-changed-the-world).
+Read more about the book: [Conspiracy Theory: Two Words That Changed the World](page:book-conspiracy-theory).
