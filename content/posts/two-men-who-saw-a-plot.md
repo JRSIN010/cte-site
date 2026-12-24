@@ -2,7 +2,7 @@
 order: 2
 title: Two Men Who Saw a Plot
 date: 2026-11-17
-tag: COVER-UPS · CASE FILE 01
+tag: COVER-UPS · CASE VAULT
 description: One man was right about a secret crime. One was wrong. The story behind the new book, Conspiracy Theory: Two Words That Changed the World.
 ---
 Here are two men. Both believed powerful people were hurting the helpless in secret. Both felt they had to act.

@@ -1,6 +1,6 @@
 ---
 order: 1
-title: How Every Case File Works
+title: How Every Case Vault Works
 date: 2026-11-10
 tag: START HERE
 description: Four steps, every time. The theory, the evidence, both sides, and then you decide.
@@ -9,7 +9,7 @@ Most shows about conspiracy theories want you to pick a team. Believe it all, or
 
 I think that is the wrong game. A better game is to slow down and look.
 
-So every case file on this site, and every book and video, follows the same four steps.
+So every Case Vault on this site, and every book and video, follows the same four steps.
 
 ## 1. The Theory
 
