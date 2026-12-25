@@ -2,7 +2,7 @@
 order: 6
 title: Thirty Years After the Morning: What We Know About the JonBenét Ramsey Case
 date: 2026-12-26
-tag: UNSOLVED
+tag: UNSOLVED · CASE VAULT
 description: Thirty years ago today, a 911 call started one of America's most famous unsolved cases. What we know, what is still argued about, and what could still bring an answer.
 ---
 Thirty years ago this morning, at **5:52 a.m.**, a mother in Boulder, Colorado, called 911. She said her six-year-old daughter had been kidnapped.

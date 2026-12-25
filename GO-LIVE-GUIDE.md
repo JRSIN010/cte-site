@@ -147,7 +147,7 @@ The home page headlines, the menu names, the button labels and the footer lines 
 
 The same kind of words for every other page (page titles, contact form labels, small links) are in `content/other-pages.json`.
 
-- To make words red in a headline, put stars around them, like `Latest *case files*`.
+- To make words red in a headline, put stars around them, like `Latest *case vaults*`.
 - Headlines show in ALL CAPS by design, however you type them.
 
 ## Step 8. After you go live

@@ -2,7 +2,7 @@
 order: 3
 title: The Morning With Two Clocks
 date: 2026-12-16
-tag: UNSOLVED · CASE FILE 02
+tag: UNSOLVED · CASE VAULT
 description: A 911 call, a ransom note on the stairs and a door that stayed shut. The story behind the new book, Morning After Christmas.
 ---
 At **5:52 in the morning** on December 26th, 1996, a woman in Boulder, Colorado, called 911. She said her daughter had been kidnapped.

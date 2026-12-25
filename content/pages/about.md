@@ -1,7 +1,7 @@
 ---
 title: About
 label: FILE · WHO IS BEHIND THIS
-description: What Conspiracy Theories Explained is, how each case file works, and who writes it.
+description: What Conspiracy Theories Explained is, how each Case Vault works, and who writes it.
 ---
 ## What this is
 
@@ -9,7 +9,7 @@ Conspiracy Theories Explained looks at famous mysteries and cover-ups. Each one 
 
 I do not tell you what to believe. I show you the theory, the evidence and both sides. Then you decide.
 
-## How every case file works
+## How every Case Vault works
 
 1. **The Theory.** What do people say happened? I tell it the way its fans tell it.
 2. **The Evidence.** What do the papers, tapes and witnesses show? I point to the source so you can check it.
@@ -35,6 +35,6 @@ Whether that's true is a mystery of its own.
 
 ## Where to start
 
-- [Watch the case files](page:videos)
+- [Open the Vaults](page:videos)
 - [See the books](page:books)
 - [Get the free Researcher's Toolkit](page:toolkit)

@@ -3,7 +3,7 @@ draft: true
 order: 4
 title: The JFK Files: Where to Read Them Yourself
 date: 2026-11-12
-tag: COVER-UPS · CASE FILE 03
+tag: COVER-UPS · CASE VAULT
 description: You do not have to trust anyone's summary. Here is where the real JFK records live, free.
 ---
 People argue about the JFK files all day long. Very few of them have read one.

@@ -9,10 +9,10 @@
 
   "videosPage": {
     "label": "VIDEOS",
-    "title": "Case File Videos",
+    "title": "Case Vault Videos",
     "intro": "Watch the cases on YouTube, TikTok and Instagram. Each video walks through the theory, the evidence and both sides. Click a video to play it here.",
     "youtubeLabel": "YOUTUBE",
-    "youtubeHeadline": "Full *case files*",
+    "youtubeHeadline": "Full *case vaults*",
     "shortsLabel": "SHORTS",
     "shortsHeadline": "Quick *clues*",
     "tiktokLabel": "TIKTOK",
@@ -28,7 +28,7 @@
   "booksPage": {
     "label": "BOOKS",
     "title": "Books by {author}",
-    "intro": "Real cases. Real documents. Both sides. Each book is the full version of a case file.",
+    "intro": "Real cases. Real documents. Both sides. Each book is the full version of a Case Vault.",
     "detailsButton": "Details"
   },
 
@@ -79,7 +79,7 @@
   },
 
   "thanksPage": {
-    "watchLink": "Watch the case files",
+    "watchLink": "Open the Vaults",
     "booksLink": "See the books"
   },
 
