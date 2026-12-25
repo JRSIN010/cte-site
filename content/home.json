@@ -10,19 +10,19 @@
   },
 
   "hero": {
-    "label": "CASE FILES · DECLASSIFIED",
+    "label": "THE VAULTS · DECLASSIFIED",
     "titleLine1": "Conspiracy Theories",
     "titleLine2": "Explained",
     "intro": "Just the cases laid out, so you can judge. Unsolved mysteries, fantastic stories and cover-ups, told with real documents.",
-    "button1": "Watch the case files",
+    "button1": "Open the Vaults",
     "button2": "Get the free toolkit",
     "stampBig": "NEW",
-    "stampSmall": "Case File"
+    "stampSmall": "Case Vault"
   },
 
   "videos": {
     "label": "VIDEOS",
-    "headline": "Latest *case files*",
+    "headline": "Latest *case vaults*",
     "button": "See all videos",
     "subscribeButton": "Subscribe on YouTube"
   },
@@ -41,14 +41,14 @@
   "books": {
     "label": "BOOKS",
     "headline": "Go deeper than a *video* can",
-    "intro": "Each case file starts as a book by {author}. The videos are the short version. The books hold the full story and the sources.",
+    "intro": "Each Case Vault starts as a book by {author}. The videos are the short version. The books hold the full story and the sources.",
     "button": "About this book"
   },
 
   "freeDownload": {
     "label": "FREE · 15 PAGES",
     "headline": "Test any theory with *10 checklists*",
-    "text": "Get the free Researcher's Toolkit. 10 simple checklists you can use on any claim you hear, from any side. You will also get an email when a new case file comes out.",
+    "text": "Get the free Researcher's Toolkit. 10 simple checklists you can use on any claim you hear, from any side. You will also get an email when a new Case Vault opens.",
     "button": "Send me the toolkit",
     "smallPrint": "No spam. Unsubscribe any time.",
     "cardLabel": "FREE DOWNLOAD",

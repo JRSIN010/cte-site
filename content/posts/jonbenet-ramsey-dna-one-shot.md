@@ -2,7 +2,7 @@
 order: 7
 title: One Shot: The Tiny DNA Sample That Could Still Answer the JonBenét Case
 date: 2026-12-27
-tag: UNSOLVED
+tag: UNSOLVED · CASE VAULT
 description: The last DNA in the case is so small that the test meant to read it could use it up.
 ---
 We like to think old evidence gets stronger over time. New tools come along. Labs get better. Cold cases get solved.

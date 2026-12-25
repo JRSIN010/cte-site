@@ -93,7 +93,7 @@ const fill = t => t.replace(/\{\{(\w+)\}\}/g, (_, k) => ({
 }[k] ?? ''));
 
 // ---------- shared pieces ----------
-const SEAL = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#171411"/><circle cx="50" cy="50" r="45" fill="none" stroke="#e8dcc0" stroke-width="2.5"/><circle cx="50" cy="50" r="40" fill="none" stroke="#e8dcc0" stroke-width=".8"/><text x="50" y="57" text-anchor="middle" font-family="Anton,Impact,'Arial Narrow',sans-serif" font-size="34" letter-spacing="1" fill="#e8dcc0">CTE</text><rect x="22" y="64" width="56" height="11" fill="#b5241f" transform="rotate(-3 50 69)"/><text x="50" y="72.5" text-anchor="middle" font-family="'Special Elite','Courier New',monospace" font-size="7" letter-spacing="1" fill="#f1e6cc" transform="rotate(-3 50 69)">DECLASSIFIED</text></svg>`;
+const SEAL = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#171411"/><circle cx="50" cy="50" r="46" fill="none" stroke="#e8dcc0" stroke-width="2.5"/><path d="M50 9L86 71H14Z" fill="none" stroke="#e8dcc0" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 52C29 23 71 23 91 52C71 81 29 81 9 52Z" fill="#000" stroke="#e8dcc0" stroke-width="2.5"/><circle cx="50" cy="52" r="20" fill="#000" stroke="#b5241f" stroke-width="3.5"/><text x="50" y="58" text-anchor="middle" font-family="Anton,Impact,'Arial Narrow',sans-serif" font-size="17" letter-spacing=".5" fill="#e8dcc0">CTE</text></svg>`;
 const DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="worn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="11" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 3.6" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>`;
 const TAG = esc(site.tagline).replace(/You Decide\.*/, m => '<b>' + m + '</b>');
 let uid = 0;
@@ -115,7 +115,7 @@ function thumb(v, ctx) {
   const art = `<span class="badge">CTE</span><span class="pinv"></span>
 <span class="photo">${v.style === 'gray' ? `<span class="ph">${esc(v.stamp)}</span>` : '<span class="ph"><i style="width:80%"></i><i style="width:55%"></i><i style="width:70%"></i></span>'}<small>${esc(v.note)}</small></span>
 <span class="ttl"><span>${esc(v.line1)}</span><span>${esc(v.line2)}</span></span>
-<span class="cat">${esc(v.category)} · CASE FILE ${esc(v.caseNo)}</span>`;
+<span class="cat">${esc(v.category)} · CASE VAULT</span>`;
   if (!v.youtubeId) return `<div class="${cls} soon" role="img" aria-label="${esc(v.title)}. Video coming soon.">${art}<span class="play">${esc(pg.videoCards.comingSoon)}</span></div>`;
   const real = ctx.preview ? '' : `<img class="real" src="https://i.ytimg.com/vi/${esc(v.youtubeId)}/hqdefault.jpg" alt="" loading="lazy">`;
   return `<a class="${cls}" href="https://www.youtube.com/watch?v=${esc(v.youtubeId)}" data-yt="${esc(v.youtubeId)}" aria-label="Play video: ${esc(v.title)}" rel="noopener">${art}${real}<span class="play">${esc(pg.videoCards.play)}</span></a>`;
@@ -177,7 +177,7 @@ function pages(ctx) {
 <section class="band cork hero"><div class="wrap">
 <div class="wall" aria-hidden="true">
 <svg viewBox="0 0 1000 500" preserveAspectRatio="none"><g stroke="#a51d17" stroke-width="2.5" fill="none" vector-effect="non-scaling-stroke"><path d="M70 70 L190 150" vector-effect="non-scaling-stroke"/><path d="M70 70 L60 330" vector-effect="non-scaling-stroke"/><path d="M60 330 L185 400" vector-effect="non-scaling-stroke"/><path d="M940 170 L815 150" vector-effect="non-scaling-stroke"/><path d="M940 170 L950 380" vector-effect="non-scaling-stroke"/><path d="M950 380 L815 420" vector-effect="non-scaling-stroke"/></g></svg>
-<div class="note" style="left:2%;top:14%;transform:rotate(-4deg)"><span class="pin c"></span><b>CASE FILE NO. 001</b>SUBJECT: <i style="width:5rem"></i><br>STATUS: <span class="r">UNSOLVED</span><br><i style="width:90%"></i><br><i style="width:65%"></i></div>
+<div class="note" style="left:2%;top:14%;transform:rotate(-4deg)"><span class="pin c"></span><b>CASE VAULT</b>SUBJECT: <i style="width:5rem"></i><br>STATUS: <span class="r">UNSOLVED</span><br><i style="width:90%"></i><br><i style="width:65%"></i></div>
 <div class="note" style="right:2%;top:30%;transform:rotate(3deg)"><span class="pin c"></span><b>EVIDENCE</b>CASE: [OPEN]<br>LOCATION: <i style="width:4rem"></i><br>CLASSIFICATION: <span class="r">SECRET</span></div>
 <span class="city" style="left:3%;top:70%;transform:rotate(2deg)">DALLAS</span><span class="city" style="left:10%;top:84%;transform:rotate(-2deg)">ROSWELL</span>
 <span class="city" style="right:3%;top:74%;transform:rotate(-2deg)">DETROIT</span><span class="city" style="right:9%;top:83%;transform:rotate(2deg)">JERUSALEM</span>
@@ -217,7 +217,7 @@ ${magnetBand(ctx)}
 </div></section>`);
 
   const longs = videos.filter(v => !v.short), shorts = videos.filter(v => v.short);
-  add('videos', 'Videos', 'Every case file video, Short and clip from Conspiracy Theories Explained, on YouTube, TikTok and Instagram.', pageHead(pg.videosPage.label, esc(pg.videosPage.title), pg.videosPage.intro) + `
+  add('videos', 'Videos', 'Every Case Vault video, Short and clip from Conspiracy Theories Explained, on YouTube, TikTok and Instagram.', pageHead(pg.videosPage.label, esc(pg.videosPage.title), pg.videosPage.intro) + `
 <section class="band cork"><div class="wrap">${pg.videosPage.youtubeLabel ? `<div class="band-head"><p class="label">${esc(pg.videosPage.youtubeLabel)}</p><h2 class="h-sec">${hl(pg.videosPage.youtubeHeadline)}</h2></div>` : ''}<div class="grid">${longs.map(v => vcard(v, ctx)).join('')}</div>
 ${shorts.length ? `<div class="band-head" style="margin-top:3rem"><p class="label">${esc(pg.videosPage.shortsLabel)}</p><h2 class="h-sec">${hl(pg.videosPage.shortsHeadline)}</h2></div><div class="grid">${shorts.map(v => vcard(v, ctx)).join('')}</div>` : ''}
 ${yt ? `<div class="band-foot"><a class="btn" href="${esc(yt)}" rel="noopener">${esc(home.videos.subscribeButton)}</a></div>` : ''}</div></section>${clipBand('tiktok', ctx, '')}${clipBand('instagram', ctx, 'cork')}${magnetBand(ctx)}`);

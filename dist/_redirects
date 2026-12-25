@@ -25,3 +25,6 @@
 # The Conspiracy Theory book page got a shorter link on Dec 19, 2026
 /books/conspiracy-theory-two-words-that-changed-the-world/  /books/conspiracy-theory/  301
 /books/conspiracy-theory-two-words-that-changed-the-world  /books/conspiracy-theory/  301
+# "Case File" was renamed to "Case Vault" on Dec 24, 2026
+/blog/how-every-case-file-works/  /blog/how-every-case-vault-works/  301
+/blog/how-every-case-file-works  /blog/how-every-case-vault-works/  301
