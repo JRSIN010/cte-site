@@ -2,7 +2,7 @@
 order: 5
 title: 370 Words on the Back Stairs: The Ransom Note Nobody Can Explain
 date: 2026-12-24
-tag: UNSOLVED
+tag: UNSOLVED · CASE VAULT
 description: A ransom note two and a half pages long, a strange amount of money, and a phone call that never came.
 ---
 Most ransom notes are short. A few lines. A demand. A threat. Then the writer runs.
