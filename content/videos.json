@@ -1,9 +1,9 @@
 [
   { "youtubeId": "", "caseNo": "01", "category": "COVER-UPS", "line1": "TWO", "line2": "WORDS", "style": "cork",
-    "title": "Conspiracy Theory: Two Words That Changed the World", "note": "ROME TO TODAY", "stamp": "DECLASSIFIED", "book": "conspiracy-theory",
+    "title": "Conspiracy Theory: Two Words That Changed the World", "note": "ROME TO TODAY", "stamp": "DECLASSIFIED", "book": "conspiracy-theory", "cover": "card-two-words.jpg",
     "summary": "Some secret plots were real. Some were not. Here is how two words changed the way we argue about the truth." },
   { "youtubeId": "", "caseNo": "02", "category": "UNSOLVED", "line1": "MORNING AFTER", "line2": "CHRISTMAS", "style": "gray",
-    "title": "Morning After Christmas", "note": "BOULDER, 1996", "stamp": "UNSOLVED", "book": "morning-after-christmas",
+    "title": "Morning After Christmas", "note": "BOULDER, 1996", "stamp": "UNSOLVED", "book": "morning-after-christmas", "cover": "card-morning-after-christmas.jpg",
     "summary": "A 911 call, a long ransom note and a case that is still open. The first day, hour by hour." },
   { "youtubeId": "", "caseNo": "03", "category": "COVER-UPS", "line1": "THE", "line2": "PAPERCLIP", "style": "cork",
     "title": "The Paperclip Secret", "note": "NORDHAUSEN, 1945", "stamp": "CLASSIFIED", "book": "the-paperclip-secret",
