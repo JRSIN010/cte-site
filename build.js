@@ -143,11 +143,20 @@ function clipBand(platform, ctx, tone, book) {
   if (list.length && !book) {
     const groups = books.map(b => [b.title, list.filter(c => c.book === b.slug)]);
     groups.push([vp.otherClipsHeading || 'More from the Vaults', list.filter(c => !books.some(b => b.slug === c.book))]);
-    body = groups.filter(g => g[1].length).map(([t, l], i) => `<h3 style="font-family:var(--display);text-transform:uppercase;font-size:1.6rem;letter-spacing:.02em;margin:${i ? '3rem' : '0'} 0 1.25rem">${esc(t)}</h3>${grid(l)}`).join('');
+    const anchor = t => { const b = books.find(x => x.title === t); return b && platform === 'tiktok' ? ` id="clips-${b.slug}"` : ''; };
+    body = groups.filter(g => g[1].length).map(([t, l], i) => `<h3${anchor(t)} style="scroll-margin-top:7rem;font-family:var(--display);text-transform:uppercase;font-size:1.6rem;letter-spacing:.02em;margin:${i ? '3rem' : '0'} 0 1.25rem">${esc(t)}</h3>${grid(l)}`).join('');
   }
   return `<section class="band${tone ? ' ' + tone : ''}"><div class="wrap"><div class="band-head"><p class="label">${esc(vp[platform + 'Label'])}</p><h2 class="h-sec">${hl(vp[platform + 'Headline'])}</h2></div>
 ${body}
 ${follow ? `<div class="band-foot"><a class="btn" href="${esc(follow)}" rel="noopener">${esc(vp[platform + 'Button'])}</a></div>` : ''}</div></section>`;
+}
+// Front page card: until the YouTube video is out, the card opens that book's clips on the Videos page.
+function homeCard(v, ctx) {
+  const html = vcard(v, ctx);
+  if (v.youtubeId || !clips.tiktok.concat(clips.instagram).some(c => c.book === v.book)) return html;
+  const to = ctx.url('videos') + (ctx.preview ? '' : '#clips-' + v.book);
+  return html.replace(/<div class="(thumb [^"]*soon)" role="img" aria-label="[^"]*">([\s\S]*?)<\/div>(?=<div class="txt">)/, (m, cls, inner) => `<a class="${cls}" href="${to}" aria-label="${esc(v.title)}. Watch the clips.">${inner}</a>`)
+    .replace(`<h3>${esc(v.title)}</h3>`, () => `<h3><a href="${to}" style="color:inherit;text-decoration:none">${esc(v.title)}</a></h3>`);
 }
 function vcard(v, ctx) {
   const b = books.find(x => x.slug === v.book);
@@ -204,8 +213,8 @@ function pages(ctx) {
 
 <section class="band gray-ctx"><div class="wrap">
 <div class="band-head"><p class="label">${esc(home.videos.label)}</p><h2 class="h-sec">${hl(home.videos.headline)}</h2></div>
-<div class="grid">${videos.filter(v => !v.short).slice(0, 3).map(v => vcard(v, ctx)).join('')}</div>
-<div class="band-foot"><a class="btn" href="${ctx.url('videos')}">${esc(home.videos.button)}</a>${yt ? `<a class="btn paper" href="${esc(yt)}" rel="noopener">${esc(home.videos.subscribeButton)}</a>` : ''}</div>
+<div class="grid">${videos.filter(v => !v.short).slice(0, 3).map(v => homeCard(v, ctx)).join('')}</div>
+<div class="band-foot"><a class="btn" href="${ctx.url('videos')}">${esc(home.videos.button)}</a></div>
 </div></section>
 
 <section class="band cork"><div class="wrap">
