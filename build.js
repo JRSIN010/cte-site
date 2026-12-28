@@ -19,7 +19,7 @@ function clipFrom(c, platform) {
   if (!embed) { if (link) console.warn(`clips.json: skipped a ${platform} link that does not look like a clip link: ${link}`); return null; }
   const cover = typeof c.cover === 'string' && /^[\w.-]+\.(jpe?g|png|webp)$/i.test(c.cover) && fs.existsSync(path.join(ROOT, 'images', c.cover)) ? c.cover : '';
   if (c.cover && !cover) console.warn(`clips.json: no picture called ${c.cover} in the images folder, so that clip uses the plain card`);
-  return { link, embed, platform, title: String(c.title || ''), style: c.style === 'gray' ? 'gray' : 'cork', cover };
+  return { link, embed, platform, title: String(c.title || ''), style: c.style === 'gray' ? 'gray' : 'cork', cover, book: String(c.book || '') };
 }
 const clips = { tiktok: (clipsFile.tiktok || []).map(c => clipFrom(c, 'tiktok')).filter(Boolean),
   instagram: (clipsFile.instagram || []).map(c => clipFrom(c, 'instagram')).filter(Boolean) };
@@ -133,11 +133,20 @@ function clipCard(c, ctx) {
   return `<article class="vcard clipcard"><a class="${cls}" href="${esc(c.link)}"${play} aria-label="Play clip: ${esc(c.title)}" rel="noopener">${pic || art}<span class="play">${esc(pg.videoCards.play)}</span></a>
 <div class="txt"><h3>${esc(c.title)}</h3><a class="more" href="${esc(c.link)}" rel="noopener">${esc(pg.videosPage.watchOn || 'Watch on')} ${PLATFORM[c.platform]} &rarr;</a></div></article>`;
 }
-function clipBand(platform, ctx, tone) {
-  const vp = pg.videosPage, list = clips[platform], follow = site.social[platform];
-  if (!list.length && !follow) return '';
+// Clips are grouped by book (the "book" word in clips.json). Pass a book to show only that book's clips.
+function clipBand(platform, ctx, tone, book) {
+  const vp = pg.videosPage, follow = site.social[platform];
+  const list = book ? clips[platform].filter(c => c.book === book) : clips[platform];
+  if (!list.length && (book || !follow)) return '';
+  const grid = l => `<div class="grid clips">${l.map(c => clipCard(c, ctx)).join('')}</div>`;
+  let body = list.length ? grid(list) : `<p class="lede">${esc(vp.noClipsYet)}</p>`;
+  if (list.length && !book) {
+    const groups = books.map(b => [b.title, list.filter(c => c.book === b.slug)]);
+    groups.push([vp.otherClipsHeading || 'More from the Vaults', list.filter(c => !books.some(b => b.slug === c.book))]);
+    body = groups.filter(g => g[1].length).map(([t, l], i) => `<h3 style="font-family:var(--display);text-transform:uppercase;font-size:1.6rem;letter-spacing:.02em;margin:${i ? '3rem' : '0'} 0 1.25rem">${esc(t)}</h3>${grid(l)}`).join('');
+  }
   return `<section class="band${tone ? ' ' + tone : ''}"><div class="wrap"><div class="band-head"><p class="label">${esc(vp[platform + 'Label'])}</p><h2 class="h-sec">${hl(vp[platform + 'Headline'])}</h2></div>
-${list.length ? `<div class="grid clips">${list.map(c => clipCard(c, ctx)).join('')}</div>` : `<p class="lede">${esc(vp.noClipsYet)}</p>`}
+${body}
 ${follow ? `<div class="band-foot"><a class="btn" href="${esc(follow)}" rel="noopener">${esc(vp[platform + 'Button'])}</a></div>` : ''}</div></section>`;
 }
 function vcard(v, ctx) {
@@ -234,7 +243,7 @@ ${yt ? `<div class="band-foot"><a class="btn" href="${esc(yt)}" rel="noopener">$
 <div class="buy">${buyButtons(b, ctx)}</div>${b.formats ? `<p class="fine">${esc(pg.bookPage.formats)} ${esc(b.formats)}</p>` : ''}
 <h2>${esc(pg.bookPage.insideHeading)}</h2><ul>${b.inside.map(i => `<li>${esc(i)}</li>`).join('')}</ul>${bookLinks.filter(l => l.book === b.slug).map(l => `<p><a class="btn small paper" href="${ctx.url('links-' + l.pageSlug)}">${esc(pg.bookLinksPage.bookPageButton)}</a></p>`).join('')}
 <p><a href="${ctx.url('books')}">&larr; ${esc(pg.bookPage.backLink)}</a></p></div></div></section>
-${vids.length ? `<section class="band cork"><div class="wrap"><div class="band-head"><p class="label">${esc(pg.bookPage.videosLabel)}</p><h2 class="h-sec">${hl(pg.bookPage.videosHeadline)}</h2></div><div class="grid">${vids.map(v => vcard({ ...v, book: null }, ctx)).join('')}</div></div></section>` : ''}${magnetBand(ctx)}`, { ogType: 'book' });
+${vids.length ? `<section class="band cork"><div class="wrap"><div class="band-head"><p class="label">${esc(pg.bookPage.videosLabel)}</p><h2 class="h-sec">${hl(pg.bookPage.videosHeadline)}</h2></div><div class="grid">${vids.map(v => vcard({ ...v, book: null }, ctx)).join('')}</div></div></section>` : ''}${clipBand('tiktok', ctx, '', b.slug)}${clipBand('instagram', ctx, 'cork', b.slug)}${magnetBand(ctx)}`, { ogType: 'book' });
   });
 
   bookLinks.forEach(l => {
