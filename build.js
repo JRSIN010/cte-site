@@ -112,8 +112,9 @@ function signup(ctx, button, kitFormId) {
 
 function thumb(v, ctx) {
   const cls = `thumb t-${v.style === 'gray' ? 'gray' : 'cork'}${v.short ? ' short' : ''}`;
+  const pic = v.cover && exists('images/' + v.cover) ? v.cover : '';
   const art = `<span class="badge">CTE</span><span class="pinv"></span>
-<span class="photo">${v.style === 'gray' ? `<span class="ph">${esc(v.stamp)}</span>` : '<span class="ph"><i style="width:80%"></i><i style="width:55%"></i><i style="width:70%"></i></span>'}<small>${esc(v.note)}</small></span>
+<span class="photo${pic ? ' pic' : ''}">${pic ? `<span class="ph"><img src="${ctx.asset('images/' + pic)}" alt=""></span>${v.style === 'gray' ? `<em>${esc(v.stamp)}</em>` : ''}<small>${esc(v.note)}</small>` : `${v.style === 'gray' ? `<span class="ph">${esc(v.stamp)}</span>` : '<span class="ph"><i style="width:80%"></i><i style="width:55%"></i><i style="width:70%"></i></span>'}<small>${esc(v.note)}</small>`}</span>
 <span class="ttl"><span>${esc(v.line1)}</span><span>${esc(v.line2)}</span></span>
 <span class="cat">${esc(v.category)} · CASE VAULT</span>`;
   if (!v.youtubeId) return `<div class="${cls} soon" role="img" aria-label="${esc(v.title)}. Video coming soon.">${art}<span class="play">${esc(pg.videoCards.comingSoon)}</span></div>`;
@@ -155,7 +156,7 @@ function homeCard(v, ctx) {
   const html = vcard(v, ctx);
   if (v.youtubeId || !clips.tiktok.concat(clips.instagram).some(c => c.book === v.book)) return html;
   const to = ctx.url('videos') + (ctx.preview ? '' : '#clips-' + v.book);
-  return html.replace(/<div class="(thumb [^"]*soon)" role="img" aria-label="[^"]*">([\s\S]*?)<\/div>(?=<div class="txt">)/, (m, cls, inner) => `<a class="${cls}" href="${to}" aria-label="${esc(v.title)}. Watch the clips.">${inner}</a>`)
+  return html.replace(/<div class="(thumb [^"]*soon)" role="img" aria-label="[^"]*">([\s\S]*?)<\/div>(?=<div class="txt">)/, (m, cls, inner) => `<a class="${cls}" href="${to}" aria-label="${esc(v.title)}. Watch the clips.">${inner.replace(/<span class="play">[^<]*<\/span>/, '')}</a>`)
     .replace(`<h3>${esc(v.title)}</h3>`, () => `<h3><a href="${to}" style="color:inherit;text-decoration:none">${esc(v.title)}</a></h3>`);
 }
 function vcard(v, ctx) {
